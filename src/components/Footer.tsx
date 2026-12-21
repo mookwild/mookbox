@@ -12,8 +12,9 @@ export default function Footer() {
     <footer className="bg-ink-deep text-[#a9a39a]">
       <div className="mx-auto grid max-w-[1200px] gap-10 px-6 py-14 text-sm md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="flex flex-col gap-3">
-          <p className="font-serif text-xl font-bold text-ivory">
-            {site.hanja} {site.name}
+          <p className="flex flex-col gap-1.5 leading-none">
+            <span className="font-serif text-[22px] font-bold tracking-[0.06em] text-ivory">{site.name}</span>
+            <span className="font-display text-[11px] tracking-[0.22em] text-brass">{site.english}</span>
           </p>
           <p>{site.tagline}</p>
           <p className="mt-2 leading-7">

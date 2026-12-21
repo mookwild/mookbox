@@ -12,7 +12,7 @@ import type { HeroSlide } from "@/components/HeroSlider";
 export const site = {
   name: "상의원 양복점",
   hanja: "尙衣院",
-  english: "SANGEUIWON",
+  english: "SANGUIWON BESPOKE",
   tagline: "한 사람을 위한 단 한 벌",
   description:
     "서울 종로의 맞춤 양복점 상의원. 비스포크(Black Label)와 MTO(Blue Label), 웨딩 예복과 맞춤 셔츠를 손으로 짓습니다.",

@@ -14,9 +14,9 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-ivory/95 text-ink backdrop-blur supports-[backdrop-filter]:bg-ivory/85">
       <div className="mx-auto flex h-[72px] max-w-[1280px] items-center justify-between gap-6 px-6">
-        <Link href="/" className="flex shrink-0 items-baseline gap-2.5 whitespace-nowrap" aria-label={`${site.name} 홈`}>
-          <span className="font-serif text-2xl font-bold tracking-[0.08em]">{site.hanja}</span>
-          <span className="text-[13px] tracking-[0.12em] text-body sm:text-sm sm:tracking-[0.2em]">{site.name}</span>
+        <Link href="/" className="flex shrink-0 flex-col gap-1 leading-none whitespace-nowrap" aria-label={`${site.name} 홈`}>
+          <span className="font-serif text-[20px] font-bold tracking-[0.06em] sm:text-[23px]">{site.name}</span>
+          <span className="font-display text-[10.5px] tracking-[0.22em] text-brass-deep">{site.english}</span>
         </Link>
 
         <nav aria-label="주 메뉴" className="hidden items-center gap-7 text-[15px] xl:flex">
