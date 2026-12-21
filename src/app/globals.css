@@ -45,6 +45,20 @@
   }
 }
 
+/* 첫 화면 영상을 가게 쪽으로 천천히 확대 (영상 길이에 맞춰 7초) */
+@keyframes hero-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.14);
+  }
+}
+.hero-zoom {
+  transform-origin: 48% 60%;
+  animation: hero-zoom 7s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

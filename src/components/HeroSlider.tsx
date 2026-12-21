@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-export type HeroSlide = { type: "image"; src: string } | { type: "video"; src: string; poster?: string };
+export type HeroSlide = { type: "image"; src: string } | { type: "video"; src: string; poster?: string; zoom?: boolean };
 
 /**
  * 첫 화면 배경. 사진과 영상을 차례로 보여 줍니다.
@@ -59,7 +59,8 @@ export default function HeroSlider({ slides, label }: { slides: HeroSlide[]; lab
               ref={(el) => {
                 videos.current[n] = el;
               }}
-              className={cls}
+              className={`${cls} ${s.zoom && n === i ? "hero-zoom" : ""}`}
+              style={s.zoom ? { animationPlayState: playing ? "running" : "paused" } : undefined}
               src={s.src}
               poster={s.poster}
               muted

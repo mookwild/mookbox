@@ -87,8 +87,9 @@ export const photos = {
    */
   hero: [
     {
-      // 상의원 외관 낮→밤 타임랩스 (Higgsfield 제작)
+      // 상의원 외관 낮→밤 타임랩스 (Higgsfield 제작). zoom: 가게 쪽으로 천천히 확대
       type: "video",
+      zoom: true,
       src: "https://d8j0ntlcm91z4.cloudfront.net/user_3Dqwi6ZfIVWV3t6WBmdoYNrZB2F/hf_20261221_032643_f96673b1-c11a-4f9e-b5b7-1f28dfacd915.mp4",
     },
     {
