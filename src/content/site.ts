@@ -7,6 +7,8 @@
  *  링크 주소가 비어 있으면("") 그 버튼은 화면에 나오지 않습니다.
  */
 
+import type { HeroSlide } from "@/components/HeroSlider";
+
 export const site = {
   name: "상의원 양복점",
   hanja: "尙衣院",
@@ -79,8 +81,20 @@ export const tailor = {
  * 비워 두면("") 회색 사진 자리가 표시됩니다.
  */
 export const photos = {
-  /** 첫 화면에서 차례로 넘어가는 사진들 */
-  hero: ["/images/hero-1.jpg", "/images/hero-2.jpg", "/images/hero-3.jpg"],
+  /**
+   * 첫 화면에서 차례로 넘어가는 배경. 영상은 { type: "video", src, poster }로 넣습니다.
+   * poster는 영상이 뜨기 전, 또는 '동작 줄이기' 설정에서 대신 보이는 사진입니다.
+   */
+  hero: [
+    {
+      type: "video",
+      // Higgsfield에서 만든 영상. 파일을 public/videos/hero-store.mp4로 넣으면 "/videos/hero-store.mp4"로 바꿔 주세요.
+      src: "https://d8j0ntlcm91z4.cloudfront.net/user_3Dqwi6ZfIVWV3t6WBmdoYNrZB2F/hf_20261221_015316_22d56ccc-e705-4234-96e0-315ad3a368ac.mp4",
+      poster: "/images/hero-1.jpg",
+    },
+    { type: "image", src: "/images/hero-2.jpg" },
+    { type: "image", src: "/images/hero-3.jpg" },
+  ] as HeroSlide[],
   story: "/images/hero-2.jpg",
   workshop: "/images/event-1.jpg",
   blackLabel: "/images/bespoke.jpg",

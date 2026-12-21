@@ -10,7 +10,7 @@ export default function Home() {
     <>
       {/* 첫 화면: 화면 가득 사진 */}
       <section className="relative isolate flex min-h-[calc(100svh-72px)] items-end overflow-hidden bg-ink text-ivory">
-        <HeroSlider images={photos.hero} label="상의원 양복점 매장과 맞춤 정장" />
+        <HeroSlider slides={photos.hero} label="상의원 양복점 매장과 맞춤 정장" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/55 to-ink/10" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-ink/70 to-transparent" />
         <Container className="flex flex-col gap-8 pt-40 pb-28 md:pb-32">
