@@ -9,7 +9,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name} | 비스포크 · 맞춤 정장`, template: `%s | ${site.name}` },
+  title: { default: `${site.name} | 종로 수제 양복 공방실 · 맞춤 정장`, template: `%s | ${site.name}` },
   description: site.description,
   openGraph: {
     type: "website",

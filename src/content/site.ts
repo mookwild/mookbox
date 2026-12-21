@@ -15,7 +15,7 @@ export const site = {
   english: "SANGUIWON BESPOKE",
   tagline: "한 사람을 위한 단 한 벌",
   description:
-    "서울 종로의 맞춤 양복점 상의원. 비스포크(Black Label)와 MTO(Blue Label), 웨딩 예복과 맞춤 셔츠를 손으로 짓습니다.",
+    "종로 수제 양복 공방실 상의원. 비스포크(Black Label)와 MTO(Blue Label), 웨딩 예복과 맞춤 셔츠를 손으로 짓습니다.",
   /** 실제 도메인으로 바꿔 주세요. 검색엔진용 주소(사이트맵)에 쓰입니다. */
   url: "https://sanguiwon.com",
   founded: "[창업 연도]",

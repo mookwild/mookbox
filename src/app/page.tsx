@@ -15,10 +15,16 @@ export default function Home() {
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-ink/70 to-transparent" />
         <Container className="flex flex-col gap-8 pt-40 pb-28 md:pb-32">
           <Eyebrow dark>Bespoke Tailoring · Seoul</Eyebrow>
-          <h1 className="font-serif text-[46px] leading-[1.2] font-semibold md:text-[80px]">
-            한 사람을 위한
-            <br />단 한 벌
-          </h1>
+          <div className="flex flex-col gap-5">
+            <h1 className="font-serif text-[46px] leading-[1.2] font-semibold md:text-[80px]">
+              한 사람을 위한
+              <br />단 한 벌
+            </h1>
+            <p className="flex items-center gap-4 font-serif text-xl font-semibold tracking-[0.12em] text-brass md:text-[28px]">
+              <span aria-hidden="true" className="h-px w-10 bg-brass md:w-14" />
+              종로 수제 양복 공방실
+            </p>
+          </div>
           <p className="max-w-[480px] text-base text-ivory/85 md:text-lg">
             몸의 선과 생활의 결을 읽고, 손으로 짓습니다. 상의원은 입는 사람에게서 시작하는 맞춤 양복점입니다.
           </p>
@@ -256,5 +262,5 @@ export default function Home() {
 }
 
 export const metadata = {
-  title: { absolute: `${site.name} | 비스포크 · 맞춤 정장` },
+  title: { absolute: `${site.name} | 종로 수제 양복 공방실 · 맞춤 정장` },
 };
