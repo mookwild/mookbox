@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/journal/",
     ...journal.map((p) => `/journal/${p.slug}/`),
     "/event/",
+    "/b2b/",
     "/faq/",
     "/reservation/",
   ];

@@ -34,6 +34,7 @@ export default function Footer() {
           <Link href="/reservation/" className="hover:text-ivory">예약 · 오시는 길</Link>
           <Link href="/price/" className="hover:text-ivory">가격 안내</Link>
           <Link href="/wedding/" className="hover:text-ivory">웨딩</Link>
+          <Link href="/b2b/" className="hover:text-ivory">기업 유니폼</Link>
           <Link href="/faq/" className="hover:text-ivory">자주 묻는 질문</Link>
         </div>
         <div className="flex flex-col gap-2">
