@@ -7,17 +7,12 @@ export type HeroSlide = { type: "image"; src: string } | { type: "video"; src: s
 /**
  * 첫 화면 배경. 사진과 영상을 차례로 보여 줍니다.
  * 영상은 끝까지 재생된 뒤 다음으로 넘어가고, 사진은 6초씩 보여 줍니다.
- * 기기에서 '동작 줄이기(애니메이션 효과 끄기)'를 켠 방문자에게는 멈춘 상태로 시작하고,
- * 재생 버튼으로 직접 틀 수 있습니다.
+ * 모든 방문자에게 자동으로 재생되며, 오른쪽 아래 버튼으로 멈추거나 다시 틀 수 있습니다.
  */
 export default function HeroSlider({ slides, label }: { slides: HeroSlide[]; label: string }) {
   const [i, setI] = useState(0);
   const [playing, setPlaying] = useState(true);
   const videos = useRef<(HTMLVideoElement | null)[]>([]);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false);
-  }, []);
 
   const next = () => setI((v) => (v + 1) % slides.length);
 
@@ -64,6 +59,7 @@ export default function HeroSlider({ slides, label }: { slides: HeroSlide[]; lab
               src={s.src}
               poster={s.poster}
               muted
+              autoPlay={n === 0}
               playsInline
               preload={n === 0 ? "auto" : "metadata"}
               loop={slides.length < 2}
