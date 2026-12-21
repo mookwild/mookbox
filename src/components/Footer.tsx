@@ -12,10 +12,14 @@ export default function Footer() {
     <footer className="bg-ink-deep text-[#a9a39a]">
       <div className="mx-auto grid max-w-[1200px] gap-10 px-6 py-14 text-sm md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="flex flex-col gap-3">
-          <p className="flex flex-col gap-1.5 leading-none">
-            <span className="font-serif text-[22px] font-bold tracking-[0.06em] text-ivory">{site.name}</span>
-            <span className="font-display text-[11px] tracking-[0.22em] text-brass">{site.english}</span>
-          </p>
+          <div className="flex items-center gap-3">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/seal.png" alt="" width={46} height={46} className="h-[46px] w-[46px] bg-ivory p-[3px]" />
+            <p className="flex flex-col gap-1.5 leading-none">
+              <span className="font-serif text-[22px] font-bold tracking-[0.06em] text-ivory">{site.name}</span>
+              <span className="font-display text-[11px] tracking-[0.22em] text-brass">{site.english}</span>
+            </p>
+          </div>
           <p>{site.tagline}</p>
           <p className="mt-2 leading-7">
             {contact.address}
