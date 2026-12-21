@@ -161,7 +161,7 @@ export const prices = [
     { name: "올인원 대여 패키지", detail: "촬영 2벌 + 본식 1벌 · 소품 무료 대여", price: "19만원 (VAT 별도)" },
     { name: "가족 예복 대여", detail: "1명 15만원 · 2명 20만원 · 3명 30만원 · 4명 40만원", price: "15만원부터" },
     { name: "베스트(조끼)", detail: "컬러별", price: "5만원" },
-    { name: "맞춤 셔츠 + 수제화", detail: "셔츠·구두는 대여하지 않습니다", price: "19만원" },
+    { name: "맞춤 셔츠 + 수제화 제작", detail: "셔츠·구두는 대여하지 않습니다", price: "19만원" },
   ] },
   { category: "셔츠 · 코트", items: [
     { name: "맞춤 셔츠", detail: "목둘레 · 소매 길이 맞춤", price: "8만원부터" },
@@ -202,7 +202,7 @@ export const rentalPromo = {
   freeProps: ["보타이", "넥타이", "서스펜더", "커버밴드"],
   addOns: [
     { name: "베스트(조끼) 컬러별", price: "5만원", originalPrice: "" },
-    { name: "맞춤 셔츠 + 수제화", price: "19만원", originalPrice: "25만원" },
+    { name: "맞춤 셔츠 + 수제화 제작", price: "19만원", originalPrice: "25만원" },
     { name: "촬영 액세서리 소품 박스", price: "무료 대여", originalPrice: "" },
   ],
   family: [
