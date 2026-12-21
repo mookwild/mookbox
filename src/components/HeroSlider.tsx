@@ -53,6 +53,27 @@ export default function HeroSlider({ slides: allSlides, label }: { slides: HeroS
     });
   }, [i, playing, slides.length]);
 
+  // 안전장치: 영상이 실제로 재생되지 않으면(화면이 비면) 다음 배경으로 넘어갑니다.
+  useEffect(() => {
+    const s = slides[i];
+    const v = videos.current[i];
+    if (!playing || !s || s.type !== "video" || !v) return;
+    const start = v.currentTime;
+    const check = (final: boolean) => {
+      const moved = v.currentTime > start + 0.2;
+      const blank = v.videoWidth === 0 || (v.readyState >= 2 && !moved);
+      if (moved && v.videoWidth > 0) return;
+      if (final || (v.readyState >= 2 && blank)) dropSlide(s.src);
+    };
+    const t1 = setTimeout(() => check(false), 4000);
+    const t2 = setTimeout(() => check(true), 10000);
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [i, playing, slides.length]);
+
   const go = (n: number) => {
     const v = videos.current[n];
     if (v) v.currentTime = 0;
