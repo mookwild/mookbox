@@ -32,7 +32,7 @@ export const contact = {
   parking:
     "차량 이용 시 유료주차장 \"이화공영주차장\"(서울 종로구 율곡로19길 17-3)을 이용해 주세요.\n지상 2층으로 입차하시면 됩니다.\n주차장에서 매장까지 도보 5분 거리입니다.",
   // 비워 두면 오시는 길에서 "교통" 줄이 숨겨집니다. 예: "4호선 혜화역 ○번 출구에서 도보 ○분"
-  transit: "",
+  transit: "4호선 혜화역 2번 출구에서 도보 8분",
   naverReservationUrl:
     "https://map.naver.com/p/entry/place/1731425634?placePath=%2Fbooking%3Fentry%3Dpll%26from%3Dnx%26fromNxList%3Dtrue&placeSearchOption=entry%3Dpll%26fromNxList%3Dtrue&searchType=place",
   kakaoChannelUrl: "",
@@ -404,5 +404,6 @@ export const nav = [
   { href: "/collection/", label: "컬렉션" },
   { href: "/journal/", label: "저널" },
   { href: "/event/", label: "이벤트" },
+  { href: "/faq/", label: "FAQ" },
   { href: "/b2b/", label: "기업 유니폼" },
 ];

@@ -67,7 +67,7 @@ export default function Header() {
       {open && (
         <nav id="mobile-menu" aria-label="모바일 메뉴" className="border-t border-line bg-ivory xl:hidden">
           <ul className="mx-auto flex max-w-[1280px] flex-col px-6 py-3">
-            {[...nav, { href: "/faq/", label: "FAQ" }, { href: "/reservation/", label: "예약 · 오시는 길" }].map((item) => (
+            {[...nav, { href: "/reservation/", label: "예약 · 오시는 길" }].map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className="flex min-h-12 items-center border-b border-line text-base">
                   {item.label}
