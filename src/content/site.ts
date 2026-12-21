@@ -51,7 +51,7 @@ export const tailor = {
   english: "Kim Siwoo",
   role: "대표 · 마스터 테일러",
   subRole: "방송 & 연예인 의상 디렉터",
-  photo: "/images/tailor-kim-siwoo.jpg",
+  photo: "/images/tailor-kim-siwoo-v2.jpg",
   quote: "옷은 단순한 의상이 아닙니다.\n캐릭터의 서사이고, 배우의 감정이며,\n작품의 완성도를 높이는 또 하나의 언어입니다.",
   bio: "상의원양복점의 대표이자 마스터 테일러입니다. 맞춤정장과 예복은 물론, 드라마와 영화 속 인물의 옷을 짓는 방송·연예인 의상 디렉터로 활동하고 있습니다. 패턴 설계부터 제작 총괄까지 직접 맡습니다.",
   specialties: [
