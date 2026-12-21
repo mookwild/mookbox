@@ -37,7 +37,7 @@ export default function AboutPage() {
             </p>
           </div>
         </div>
-        <Photo src={photos.story} label="상의원 매장" className="aspect-[4/5] md:aspect-auto md:min-h-[680px]" />
+        <Photo src={photos.story} label="재단사의 손바느질" className="aspect-[4/5] md:aspect-auto md:min-h-[680px]" />
       </section>
 
       <section className="bg-sand">

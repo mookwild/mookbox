@@ -58,12 +58,12 @@ export const photos = {
   story: "/images/hero-2.jpg",
   /** 대표 재단사 인물 사진 (실제 사진이 생기면 넣어 주세요) */
   tailorPortrait: "",
-  workshop: "/images/hero-1.jpg",
+  workshop: "/images/event-1.jpg",
   blackLabel: "/images/bespoke.jpg",
   blueLabel: "/images/mto.jpg",
   wedding: "/images/wedding.jpg",
   fabrics: "/images/fabric.jpg",
-  store: "/images/hero-1.jpg",
+  store: "/images/event-1.jpg",
   reserve: "/images/hero-3.jpg",
 };
 
@@ -158,10 +158,10 @@ export const events = [
 export const collection = [
   { title: "Collection 01", label: "Black Label", caption: "[원단 · 스타일 설명]", photo: "/images/collection-1.jpg" },
   { title: "Collection 02", label: "Blue Label", caption: "[원단 · 스타일 설명]", photo: "/images/collection-2.jpg" },
-  { title: "Collection 03", label: "Black Label", caption: "[원단 · 스타일 설명]", photo: "/images/collection-3.jpg" },
-  { title: "Collection 04", label: "Blue Label", caption: "[원단 · 스타일 설명]", photo: "/images/collection-4.jpg" },
-  { title: "Collection 05", label: "Shirts", caption: "[원단 · 스타일 설명]", photo: "/images/collection-5.jpg" },
-  { title: "Collection 06", label: "Coat", caption: "[원단 · 스타일 설명]", photo: "/images/collection-6.jpg" },
+  { title: "Collection 03", label: "Jacket", caption: "[원단 · 스타일 설명]", photo: "/images/collection-3.jpg" },
+  { title: "Collection 04", label: "Wedding", caption: "[원단 · 스타일 설명]", photo: "/images/collection-4.jpg" },
+  { title: "Collection 05", label: "Jacket", caption: "[원단 · 스타일 설명]", photo: "/images/collection-5.jpg" },
+  { title: "Collection 06", label: "Detail", caption: "[원단 · 스타일 설명]", photo: "/images/collection-6.jpg" },
 ];
 
 export const faq = [

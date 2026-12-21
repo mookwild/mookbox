@@ -96,7 +96,7 @@ export default function Home() {
 
       {/* 브랜드 이야기: 사진이 화면 끝까지 */}
       <section className="grid bg-sand md:grid-cols-2">
-        <Photo src={photos.story} label="상의원 매장" className="aspect-[4/5] md:aspect-auto md:min-h-[720px]" />
+        <Photo src={photos.story} label="재단사의 손바느질" className="aspect-[4/5] md:aspect-auto md:min-h-[720px]" />
         <div className="flex items-center px-6 py-20 md:px-16 lg:px-24">
           <div className="flex max-w-[480px] flex-col gap-7">
             <Eyebrow>Our Story</Eyebrow>
