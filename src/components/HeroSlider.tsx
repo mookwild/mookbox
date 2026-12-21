@@ -2,17 +2,33 @@
 
 import { useEffect, useRef, useState } from "react";
 
-export type HeroSlide = { type: "image"; src: string } | { type: "video"; src: string; poster?: string; zoom?: boolean };
+export type HeroSlide = { type: "image"; src: string } | { type: "video"; src: string; poster?: string; zoom?: boolean; codec?: string };
 
 /**
  * 첫 화면 배경. 사진과 영상을 차례로 보여 줍니다.
  * 영상은 끝까지 재생된 뒤 다음으로 넘어가고, 사진은 6초씩 보여 줍니다.
  * 모든 방문자에게 자동으로 재생되며, 오른쪽 아래 버튼으로 멈추거나 다시 틀 수 있습니다.
  */
-export default function HeroSlider({ slides, label }: { slides: HeroSlide[]; label: string }) {
+export default function HeroSlider({ slides: allSlides, label }: { slides: HeroSlide[]; label: string }) {
   const [i, setI] = useState(0);
   const [playing, setPlaying] = useState(true);
+  // 이 기기에서 재생할 수 없는 영상(예: H.265)은 빼고 보여 줍니다.
+  const [skip, setSkip] = useState<string[]>([]);
   const videos = useRef<(HTMLVideoElement | null)[]>([]);
+  const slides = allSlides.filter((s) => !skip.includes(s.src));
+
+  useEffect(() => {
+    const test = document.createElement("video");
+    const bad = allSlides
+      .filter((s) => s.type === "video" && s.codec && !test.canPlayType(`video/mp4; codecs="${s.codec}"`))
+      .map((s) => s.src);
+    if (bad.length) setSkip((prev) => [...new Set([...prev, ...bad])]);
+  }, [allSlides]);
+
+  const dropSlide = (src: string) => {
+    setSkip((prev) => (prev.includes(src) ? prev : [...prev, src]));
+    setI(0);
+  };
 
   const next = () => setI((v) => (v + 1) % slides.length);
 
@@ -28,10 +44,14 @@ export default function HeroSlider({ slides, label }: { slides: HeroSlide[]; lab
   useEffect(() => {
     videos.current.forEach((v, n) => {
       if (!v) return;
-      if (n === i && playing) v.play().catch(() => {});
-      else v.pause();
+      if (n === i && playing) {
+        v.play().catch((err: unknown) => {
+          // 기기가 자동 재생을 막으면(저전력 모드 등) 재생 버튼을 보여 줍니다.
+          if (err instanceof DOMException && err.name === "NotAllowedError") setPlaying(false);
+        });
+      } else v.pause();
     });
-  }, [i, playing]);
+  }, [i, playing, slides.length]);
 
   const go = (n: number) => {
     const v = videos.current[n];
@@ -64,6 +84,7 @@ export default function HeroSlider({ slides, label }: { slides: HeroSlide[]; lab
               preload={n === 0 ? "auto" : "metadata"}
               loop={slides.length < 2}
               onEnded={() => go((n + 1) % slides.length)}
+              onError={() => dropSlide(s.src)}
               aria-hidden="true"
             />
           );
