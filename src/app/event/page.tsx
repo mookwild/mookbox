@@ -13,7 +13,7 @@ export default function EventPage() {
 
   return (
     <>
-      <PageHero eyebrow="Event" title="진행 중인 이벤트" />
+      <PageHero eyebrow="Event" title="Event" desc="지금 진행 중인 이벤트와 프로모션입니다." />
       <section>
         <Container className="py-20 md:py-24">
           {active.length === 0 ? (
@@ -21,10 +21,14 @@ export default function EventPage() {
           ) : (
             <div className="grid gap-6 md:grid-cols-2">
               {active.map((e) => (
-                <article key={e.title} className="flex flex-col gap-4 border-t-2 border-ink bg-sand p-8">
-                  <p className="text-sm font-bold text-brass-deep">{e.period}</p>
-                  <h2 className="text-2xl font-semibold">{e.title}</h2>
-                  <p className="text-body">{e.body}</p>
+                <article key={e.title} className="flex flex-col bg-sand">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  {e.photo && <img src={e.photo} alt="" className="aspect-[16/10] w-full object-cover" />}
+                  <div className="flex flex-col gap-3 p-8">
+                    <p className="text-xs tracking-[0.2em] text-brass-deep uppercase">Event · {e.period}</p>
+                    <h2 className="font-serif text-2xl font-semibold">{e.title}</h2>
+                    <p className="text-body">{e.body}</p>
+                  </div>
                 </article>
               ))}
             </div>

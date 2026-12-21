@@ -11,13 +11,13 @@ export const metadata: Metadata = {
 export default function PricePage() {
   return (
     <>
-      <PageHero eyebrow="Price Guide" title="가격 안내" desc="원단과 디자인에 따라 달라지는 시작 가격입니다." />
+      <PageHero eyebrow="가격 안내" title="Price Guide" desc="원단과 디자인에 따라 달라지는 시작 가격입니다." />
 
       <section>
         <Container className="flex flex-col gap-14 py-20 md:py-24">
           {prices.map((group) => (
             <div key={group.category} className="flex flex-col gap-4">
-              <h2 className="text-2xl font-semibold">{group.category}</h2>
+              <h2 className="font-serif text-2xl font-semibold">{group.category}</h2>
               <ul className="border-t-2 border-ink">
                 {group.items.map((item) => (
                   <li

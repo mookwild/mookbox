@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function FaqPage() {
   return (
     <>
-      <PageHero eyebrow="FAQ" title="자주 묻는 질문" />
+      <PageHero eyebrow="자주 묻는 질문" title="FAQ" />
       <section>
         <Container className="max-w-[880px] py-20 md:py-24">
           <div className="border-t-2 border-ink">

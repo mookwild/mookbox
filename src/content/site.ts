@@ -49,18 +49,22 @@ export const tailor = {
 
 /**
  * 사진: public/images 폴더에 사진 파일을 넣고, 아래에 파일 이름을 적으면 됩니다.
- * 예) hero: "/images/hero.jpg"
- * 비워 두면 회색 사진 자리가 표시됩니다.
+ * 같은 이름으로 파일만 바꿔 넣어도 됩니다. (예: hero-1.jpg를 실제 매장 사진으로 교체)
+ * 비워 두면("") 회색 사진 자리가 표시됩니다.
  */
-export const photos: Record<string, string> = {
-  hero: "",
-  tailor: "",
-  workshop: "",
-  blackLabel: "",
-  blueLabel: "",
-  wedding: "",
-  fabrics: "",
-  store: "",
+export const photos = {
+  /** 첫 화면에서 차례로 넘어가는 사진들 */
+  hero: ["/images/hero-1.jpg", "/images/hero-2.jpg", "/images/hero-3.jpg"],
+  story: "/images/hero-2.jpg",
+  /** 대표 재단사 인물 사진 (실제 사진이 생기면 넣어 주세요) */
+  tailorPortrait: "",
+  workshop: "/images/hero-1.jpg",
+  blackLabel: "/images/bespoke.jpg",
+  blueLabel: "/images/mto.jpg",
+  wedding: "/images/wedding.jpg",
+  fabrics: "/images/fabric.jpg",
+  store: "/images/hero-1.jpg",
+  reserve: "/images/hero-3.jpg",
 };
 
 export const labels = {
@@ -139,23 +143,25 @@ export const events = [
     title: "시그니처 원단 프로모션",
     period: "[기간]",
     body: "[이벤트 내용]",
+    photo: "/images/event-1.jpg",
     active: true,
   },
   {
     title: "신규 고객 특별 할인",
     period: "[기간]",
     body: "[이벤트 내용]",
+    photo: "/images/event-2.jpg",
     active: true,
   },
 ];
 
 export const collection = [
-  { title: "Collection 01", label: "Black Label", caption: "[원단 · 스타일 설명]", photo: "" },
-  { title: "Collection 02", label: "Blue Label", caption: "[원단 · 스타일 설명]", photo: "" },
-  { title: "Collection 03", label: "Wedding", caption: "[원단 · 스타일 설명]", photo: "" },
-  { title: "Collection 04", label: "Black Label", caption: "[원단 · 스타일 설명]", photo: "" },
-  { title: "Collection 05", label: "Shirts", caption: "[원단 · 스타일 설명]", photo: "" },
-  { title: "Collection 06", label: "Coat", caption: "[원단 · 스타일 설명]", photo: "" },
+  { title: "Collection 01", label: "Black Label", caption: "[원단 · 스타일 설명]", photo: "/images/collection-1.jpg" },
+  { title: "Collection 02", label: "Blue Label", caption: "[원단 · 스타일 설명]", photo: "/images/collection-2.jpg" },
+  { title: "Collection 03", label: "Black Label", caption: "[원단 · 스타일 설명]", photo: "/images/collection-3.jpg" },
+  { title: "Collection 04", label: "Blue Label", caption: "[원단 · 스타일 설명]", photo: "/images/collection-4.jpg" },
+  { title: "Collection 05", label: "Shirts", caption: "[원단 · 스타일 설명]", photo: "/images/collection-5.jpg" },
+  { title: "Collection 06", label: "Coat", caption: "[원단 · 스타일 설명]", photo: "/images/collection-6.jpg" },
 ];
 
 export const faq = [
@@ -190,6 +196,7 @@ export type JournalPost = {
   title: string;
   date: string;
   excerpt: string;
+  photo: string;
   body: { heading?: string; text: string }[];
 };
 
@@ -199,6 +206,7 @@ export const journal: JournalPost[] = [
     title: "처음 맞춤 정장을 고를 때 알아 두면 좋은 것",
     date: "2026-12-21",
     excerpt: "원단, 색, 핏. 첫 맞춤 정장에서 무엇을 먼저 정하면 좋을지 정리했습니다.",
+    photo: "/images/journal-1.jpg",
     body: [
       { text: "맞춤 정장은 고를 것이 많아서 처음에는 막막하게 느껴지기 쉽습니다. 하지만 순서만 잡으면 어렵지 않습니다. 언제, 어디서 가장 자주 입을지부터 정하면 나머지 선택이 자연스럽게 따라옵니다." },
       { heading: "1. 용도부터 정하기", text: "매일 출근할 때 입을 옷인지, 중요한 자리에 입을 옷인지에 따라 원단의 두께와 색이 달라집니다. 자주 입는 옷이라면 구김이 덜하고 튼튼한 원단이, 특별한 자리라면 광택과 드레이프가 좋은 원단이 어울립니다." },
@@ -212,6 +220,7 @@ export const journal: JournalPost[] = [
     title: "신랑 예복, 언제부터 어떻게 준비할까",
     date: "2026-12-21",
     excerpt: "예복 준비 시기와 색 선택, 예식 후에도 입을 수 있는 예복 고르는 법.",
+    photo: "/images/journal-2.jpg",
     body: [
       { text: "예복은 예식 당일 사진에 오래 남는 옷이자, 맞춤으로 지으면 이후에도 계속 입을 수 있는 옷입니다. 서두르지 않고 준비하려면 시기와 기준을 먼저 잡아 두는 것이 좋습니다." },
       { heading: "준비는 여유 있게", text: "맞춤 예복은 상담, 채촌, 가봉, 완성까지 여러 번 방문해야 합니다. 예식 직전에 체중이나 체형이 바뀌는 경우도 많으니, 마지막 피팅을 예식 가까이에 잡을 수 있도록 일정을 넉넉히 두세요." },
@@ -224,6 +233,7 @@ export const journal: JournalPost[] = [
     title: "직장인을 위한 정장 기본 가이드",
     date: "2026-12-21",
     excerpt: "출근용 정장을 오래, 깔끔하게 입기 위한 고르는 법과 관리법.",
+    photo: "/images/journal-3.jpg",
     body: [
       { text: "매일 입는 출근용 정장은 멋보다 기본기가 중요합니다. 어떤 정장을 몇 벌 갖추고, 어떻게 관리하느냐에 따라 같은 옷도 훨씬 오래 깔끔하게 입을 수 있습니다." },
       { heading: "두 벌을 번갈아 입기", text: "같은 정장을 매일 입으면 원단이 쉴 틈이 없어 빨리 상합니다. 두 벌 이상을 번갈아 입으면 각 정장의 수명이 길어지고, 주름도 자연스럽게 펴집니다." },

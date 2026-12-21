@@ -1,80 +1,90 @@
 import Link from "next/link";
+import CollectionCarousel from "@/components/CollectionCarousel";
+import HeroSlider from "@/components/HeroSlider";
 import ReserveCTA from "@/components/ReserveCTA";
-import { Button, Container, Eyebrow, Photo, SectionHeading } from "@/components/ui";
-import { collection, events, journal, labels, photos, process, site, wedding } from "@/content/site";
+import { Button, Container, Eyebrow, Photo, SectionHeading, TextLink } from "@/components/ui";
+import { events, journal, labels, photos, process, site, wedding } from "@/content/site";
 
 export default function Home() {
   const activeEvents = events.filter((e) => e.active);
 
   return (
     <>
-      {/* 첫 화면 */}
-      <section className="bg-ink text-ivory">
-        <Container className="grid items-center gap-12 py-16 md:py-24 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
-          <div className="flex flex-col gap-7">
-            <Eyebrow dark>Bespoke Tailoring Since {site.founded}</Eyebrow>
-            <h1 className="text-[44px] font-semibold leading-[1.25] md:text-[64px]">
-              한 사람을 위한
-              <br />단 한 벌
-            </h1>
-            <p className="max-w-[460px] text-base text-body-dark md:text-lg">
-              몸의 선과 생활의 결을 읽고, 손으로 짓습니다. 상의원은 기성복이 아닌, 입는 사람에게서 시작하는 맞춤
-              양복점입니다.
-            </p>
-            <div className="flex flex-wrap gap-3 pt-2">
-              <Button href="/reservation/">상담 예약하기</Button>
-              <Button href="/labels/black/" variant="outline-light">
-                맞춤 라인 보기
-              </Button>
-            </div>
+      {/* 첫 화면: 화면 가득 사진 */}
+      <section className="relative isolate flex min-h-[calc(100svh-72px)] items-end overflow-hidden bg-ink text-ivory">
+        <HeroSlider images={photos.hero} label="상의원 양복점 매장과 맞춤 정장" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/55 to-ink/10" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-ink/70 to-transparent" />
+        <Container className="flex flex-col gap-8 pt-40 pb-28 md:pb-32">
+          <Eyebrow dark>Bespoke Tailoring · Seoul</Eyebrow>
+          <h1 className="font-serif text-[46px] leading-[1.2] font-semibold md:text-[80px]">
+            한 사람을 위한
+            <br />단 한 벌
+          </h1>
+          <p className="max-w-[480px] text-base text-ivory/85 md:text-lg">
+            몸의 선과 생활의 결을 읽고, 손으로 짓습니다. 상의원은 입는 사람에게서 시작하는 맞춤 양복점입니다.
+          </p>
+          <div className="flex flex-wrap gap-3 pt-2">
+            <Button href="/reservation/">상담 예약하기</Button>
+            <Button href="/labels/black/" variant="outline-light">
+              맞춤 라인 보기
+            </Button>
           </div>
-          <Photo src={photos.hero} label="대표 사진 (재단 작업 · 완성 정장)" dark className="aspect-[4/5] w-full lg:max-h-[640px]" />
         </Container>
       </section>
 
-      {/* 이벤트 띠 */}
+      {/* 이벤트 */}
       {activeEvents.length > 0 && (
-        <section className="border-b border-line bg-sand">
-          <Container className="flex flex-col gap-2 py-4 text-sm md:flex-row md:items-center md:justify-between">
-            <p className="flex flex-wrap gap-x-6 gap-y-1">
-              {activeEvents.map((e) => (
-                <span key={e.title}>
-                  <strong className="text-brass-deep">EVENT</strong> {e.title} · {e.period}
-                </span>
-              ))}
-            </p>
-            <Link href="/event/" className="font-bold text-brass-deep underline-offset-4 hover:underline">
-              이벤트 자세히 보기 →
-            </Link>
+        <section className="bg-ivory">
+          <Container className="grid gap-6 py-16 md:grid-cols-2 md:py-20">
+            {activeEvents.map((e) => (
+              <Link key={e.title} href="/event/" className="group relative isolate flex min-h-[220px] items-end overflow-hidden bg-ink text-ivory">
+                {e.photo && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={e.photo}
+                    alt=""
+                    className="absolute inset-0 -z-10 h-full w-full object-cover opacity-70 transition-transform duration-700 group-hover:scale-[1.04]"
+                  />
+                )}
+                <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/90 to-ink/10" />
+                <div className="flex flex-col gap-2 p-7">
+                  <p className="text-xs tracking-[0.28em] text-brass uppercase">Event · {e.period}</p>
+                  <p className="font-serif text-2xl font-semibold">{e.title}</p>
+                </div>
+              </Link>
+            ))}
           </Container>
         </section>
       )}
 
       {/* 두 개의 라인 */}
-      <section>
-        <Container className="flex flex-col gap-12 py-24">
+      <section className="bg-ivory">
+        <Container className="flex flex-col gap-14 pt-8 pb-28">
           <SectionHeading
             eyebrow="Labels"
-            title="두 가지 방식의 맞춤"
+            title="Two Ways of Bespoke"
+            sub="두 가지 방식의 맞춤"
             desc="완전한 비스포크부터 합리적인 MTO까지. 입을 자리와 일정, 예산에 맞는 방식을 함께 고릅니다."
-            center
           />
           <div className="grid gap-6 md:grid-cols-2">
             {[
-              { l: labels.black, photo: photos.blackLabel, dark: true },
-              { l: labels.blue, photo: photos.blueLabel, dark: false },
-            ].map(({ l, photo, dark }) => (
-              <Link
-                key={l.slug}
-                href={`/labels/${l.slug}/`}
-                className={`group flex flex-col ${dark ? "bg-ink text-ivory" : "bg-sand text-ink"}`}
-              >
-                <Photo src={photo} label={`${l.name} 사진`} dark={dark} className="aspect-[3/2] w-full" />
-                <div className="flex flex-col gap-3 p-8">
-                  <p className={`text-[13px] tracking-[0.3em] uppercase ${dark ? "text-brass" : "text-brass-deep"}`}>{l.kind}</p>
-                  <h3 className="text-3xl font-semibold">{l.name}</h3>
-                  <p className={dark ? "text-body-dark" : "text-body"}>{l.summary}</p>
-                  <p className={`pt-2 font-bold ${dark ? "text-brass" : "text-brass-deep"}`}>
+              { l: labels.black, photo: photos.blackLabel },
+              { l: labels.blue, photo: photos.blueLabel },
+            ].map(({ l, photo }) => (
+              <Link key={l.slug} href={`/labels/${l.slug}/`} className="group relative isolate flex aspect-[4/5] items-end overflow-hidden bg-ink text-ivory">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={photo}
+                  alt=""
+                  className="absolute inset-0 -z-10 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                />
+                <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
+                <div className="flex flex-col gap-3 p-8 md:p-10">
+                  <p className="text-xs tracking-[0.28em] text-brass uppercase">{l.kind}</p>
+                  <h3 className="font-display text-5xl font-medium md:text-6xl">{l.name}</h3>
+                  <p className="max-w-sm text-ivory/85">{l.summary}</p>
+                  <p className="pt-3 text-sm font-bold tracking-wide text-brass">
                     자세히 보기 <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
                   </p>
                 </div>
@@ -84,13 +94,13 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* 브랜드 이야기 */}
-      <section className="bg-sand">
-        <Container className="grid items-center gap-12 py-24 md:grid-cols-2 md:gap-16">
-          <Photo src={photos.tailor} label="대표 재단사 사진" className="aspect-square w-full" />
-          <div className="flex flex-col gap-6">
+      {/* 브랜드 이야기: 사진이 화면 끝까지 */}
+      <section className="grid bg-sand md:grid-cols-2">
+        <Photo src={photos.story} label="상의원 매장" className="aspect-[4/5] md:aspect-auto md:min-h-[720px]" />
+        <div className="flex items-center px-6 py-20 md:px-16 lg:px-24">
+          <div className="flex max-w-[480px] flex-col gap-7">
             <Eyebrow>Our Story</Eyebrow>
-            <h2 className="text-3xl font-semibold md:text-[40px]">
+            <h2 className="font-serif text-[34px] leading-[1.35] font-semibold md:text-[44px]">
               왕의 옷을 짓던 이름,
               <br />그 정성을 오늘의 양복에
             </h2>
@@ -98,97 +108,99 @@ export default function Home() {
               상의원(尙衣院)은 조선 시대 왕실의 옷을 짓던 관청의 이름입니다. 저희는 그 이름에 걸맞게, 원단 고르기부터
               마지막 단추 하나까지 서두르지 않고 정성을 들입니다.
             </p>
-            <div>
-              <Button href="/about/" variant="outline-dark">
-                브랜드 이야기
-              </Button>
+            <div className="pt-2">
+              <TextLink href="/about/">브랜드 이야기</TextLink>
             </div>
           </div>
-        </Container>
+        </div>
       </section>
 
       {/* 맞춤 과정 */}
-      <section>
-        <Container className="flex flex-col gap-12 py-24">
-          <SectionHeading eyebrow="Process" title="한 벌이 완성되기까지" center />
-          <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="bg-ink text-ivory">
+        <Container className="flex flex-col gap-16 py-28">
+          <SectionHeading eyebrow="Process" title="The Making" sub="한 벌이 완성되기까지" dark />
+          <ol className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
             {process.map((p) => (
-              <li key={p.step} className="flex flex-col gap-3 border-t-2 border-ink pt-6">
-                <p className="font-serif text-4xl text-brass-deep">{p.step}</p>
-                <h3 className="text-xl font-semibold">{p.title}</h3>
-                <p className="text-body">{p.body}</p>
+              <li key={p.step} className="flex flex-col gap-4 border-t border-line-dark pt-8">
+                <p className="font-display text-6xl font-medium text-brass">{p.step}</p>
+                <h3 className="font-serif text-2xl font-semibold">{p.title}</h3>
+                <p className="text-body-dark">{p.body}</p>
               </li>
             ))}
           </ol>
         </Container>
       </section>
 
-      {/* 웨딩 */}
-      <section className="bg-ink text-ivory">
-        <Container className="grid items-center gap-12 py-24 md:grid-cols-2 md:gap-16">
-          <div className="flex flex-col gap-6 md:order-2">
+      {/* 웨딩: 사진 위에 글 */}
+      <section className="relative isolate overflow-hidden bg-ink text-ivory">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={photos.wedding} alt="" className="absolute inset-0 -z-10 h-full w-full object-cover object-[center_30%]" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-ink/75 md:bg-transparent md:bg-gradient-to-l md:from-ink md:via-ink/80 md:to-ink/0" />
+        <Container className="flex min-h-[640px] items-center justify-end py-24">
+          <div className="flex max-w-[480px] flex-col gap-7">
             <Eyebrow dark>Wedding</Eyebrow>
-            <h2 className="text-3xl font-semibold md:text-[40px]">{wedding.title}</h2>
+            <h2 className="font-display text-[48px] leading-[1.05] font-medium md:text-[68px]">
+              A Wedding Suit,
+              <br />
+              <em className="text-brass">only yours</em>
+            </h2>
+            <p className="font-serif text-xl">{wedding.title}</p>
             <p className="text-body-dark md:text-[17px]">{wedding.intro}</p>
-            <div>
+            <div className="pt-2">
               <Button href="/wedding/">웨딩 예복 보기</Button>
             </div>
           </div>
-          <Photo src={photos.wedding} label="웨딩 예복 사진" dark className="aspect-[4/5] w-full md:order-1" />
         </Container>
       </section>
 
       {/* 컬렉션 */}
-      <section className="bg-sand">
-        <Container className="flex flex-col gap-12 py-24">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <SectionHeading eyebrow="Collection" title="상의원이 지은 옷" />
-            <Link href="/collection/" className="font-bold text-brass-deep hover:underline">
-              전체 컬렉션 →
-            </Link>
+      <section className="overflow-hidden bg-sand">
+        <Container className="flex flex-col gap-4 py-28">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <SectionHeading eyebrow="Collection" title="Collection" sub="상의원이 지은 옷" />
+            <TextLink href="/collection/">전체 컬렉션</TextLink>
           </div>
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
-            {collection.slice(0, 3).map((c) => (
-              <figure key={c.title} className="flex flex-col gap-3">
-                <Photo src={c.photo} label={`${c.title} 사진`} className="aspect-[3/4] w-full" />
-                <figcaption className="text-sm">
-                  <span className="text-brass-deep">{c.label}</span> · {c.title}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+          <CollectionCarousel />
         </Container>
       </section>
 
       {/* 원단 */}
-      <section>
-        <Container className="grid items-center gap-12 py-24 md:grid-cols-2 md:gap-16">
-          <div className="flex flex-col gap-6">
-            <Eyebrow>Fabrics</Eyebrow>
-            <h2 className="text-3xl font-semibold md:text-[40px]">좋은 옷은 원단에서 시작합니다</h2>
-            <p className="text-body md:text-[17px]">
+      <section className="bg-ink text-ivory">
+        <Container className="grid items-center gap-14 py-28 md:grid-cols-[1fr_1.1fr] md:gap-20">
+          <div className="flex flex-col gap-7">
+            <Eyebrow dark>Fabrics</Eyebrow>
+            <h2 className="font-display text-[48px] leading-[1.05] font-medium md:text-[68px]">
+              No compromise
+              <br />
+              <em className="text-brass">on cloth.</em>
+            </h2>
+            <p className="font-serif text-xl">좋은 옷은 원단에서 시작합니다</p>
+            <p className="text-body-dark md:text-[17px]">
               매장에서 원단을 직접 만져 보고, 어깨에 걸쳐 거울로 확인하며 고르실 수 있습니다. [취급 원단 · 원단사 소개]
             </p>
           </div>
-          <Photo src={photos.fabrics} label="원단 사진" className="aspect-[4/3] w-full" />
+          <Photo src={photos.fabrics} label="원단 견본" dark className="aspect-square w-full" />
         </Container>
       </section>
 
       {/* 저널 */}
-      <section className="border-t border-line">
-        <Container className="flex flex-col gap-12 py-24">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <SectionHeading eyebrow="Journal" title="맞춤 정장 이야기" />
-            <Link href="/journal/" className="font-bold text-brass-deep hover:underline">
-              저널 전체 보기 →
-            </Link>
+      <section className="bg-ivory">
+        <Container className="flex flex-col gap-14 py-28">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <SectionHeading eyebrow="Journal" title="Journal" sub="맞춤 정장 이야기" />
+            <TextLink href="/journal/">저널 전체 보기</TextLink>
           </div>
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid gap-10 md:grid-cols-3 md:gap-8">
             {journal.map((post) => (
-              <Link key={post.slug} href={`/journal/${post.slug}/`} className="group flex flex-col gap-3 border-t border-ink pt-6">
-                <h3 className="text-xl font-semibold group-hover:text-brass-deep">{post.title}</h3>
-                <p className="text-body">{post.excerpt}</p>
-                <p className="text-sm font-bold text-brass-deep">읽어 보기 →</p>
+              <Link key={post.slug} href={`/journal/${post.slug}/`} className="group flex flex-col gap-5">
+                <Photo src={post.photo} label={post.title} zoom className="aspect-[4/3] w-full" />
+                <div className="flex flex-col gap-3">
+                  <time dateTime={post.date} className="text-xs tracking-[0.2em] text-brass-deep">
+                    {post.date.replaceAll("-", ".")}
+                  </time>
+                  <h3 className="font-serif text-xl leading-snug font-semibold group-hover:text-brass-deep">{post.title}</h3>
+                  <p className="text-body">{post.excerpt}</p>
+                </div>
               </Link>
             ))}
           </div>
@@ -199,3 +211,7 @@ export default function Home() {
     </>
   );
 }
+
+export const metadata = {
+  title: { absolute: `${site.name} | 비스포크 · 맞춤 정장` },
+};

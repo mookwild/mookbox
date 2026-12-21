@@ -18,8 +18,9 @@ export default function ReservationPage() {
   return (
     <>
       <PageHero
-        eyebrow="Reservation"
-        title="상담 예약"
+        eyebrow="상담 예약"
+        title="Reservation"
+        photo={photos.reserve}
         desc="상담과 채촌에는 시간이 걸립니다. 미리 예약하시면 기다리지 않고 여유 있게 상담받으실 수 있습니다."
       />
 

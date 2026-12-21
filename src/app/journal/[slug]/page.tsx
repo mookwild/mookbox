@@ -36,7 +36,11 @@ export default async function JournalPost({ params }: { params: Promise<{ slug: 
             </time>
           </Container>
         </header>
-        <Container className="flex max-w-[800px] flex-col gap-8 py-16 text-[17px] text-body md:py-20 md:text-lg">
+        <Container className="max-w-[1000px] pt-14">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={post.photo} alt="" className="aspect-[16/9] w-full object-cover" />
+        </Container>
+        <Container className="flex max-w-[800px] flex-col gap-8 py-14 text-[17px] text-body md:py-16 md:text-lg">
           {post.body.map((block, i) => (
             <section key={i} className="flex flex-col gap-3">
               {block.heading && <h2 className="text-2xl font-semibold text-ink">{block.heading}</h2>}
