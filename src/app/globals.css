@@ -58,6 +58,21 @@
   transform-origin: 48% 60%;
   animation: hero-zoom 7s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
 }
+/* 휴대폰(세로 화면)은 이미 양옆이 잘려 보이므로 확대를 약하게 */
+@keyframes hero-zoom-sm {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+@media (max-width: 767px) {
+  .hero-zoom {
+    transform-origin: 48% 45%;
+    animation-name: hero-zoom-sm;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html {
