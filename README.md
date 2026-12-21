@@ -1,7 +1,7 @@
 # 상의원 양복점 홈페이지
 
 서울 종로의 맞춤 양복점 **상의원(尙衣院)** 공식 홈페이지입니다.
-Next.js로 만든 정적 사이트이며, Vercel에 연결하면 이 저장소에 변경이 올라올 때마다 자동으로 다시 배포됩니다.
+Next.js로 만든 사이트이며, Vercel에 연결하면 이 저장소에 변경이 올라올 때마다 자동으로 다시 배포됩니다.
 
 ## 내용 고치기 (코딩 몰라도 됩니다)
 
@@ -50,6 +50,14 @@ GitHub 웹사이트에서 파일을 열고 연필 아이콘(Edit)을 눌러 고�
 | `/reservation/` | 예약 · 오시는 길 |
 | `/privacy/`, `/terms/` | 개인정보처리방침, 이용약관 (기본 틀, 게시 전 검토 필요) |
 
+## 기업 유니폼 문의 게시판
+
+- 목록: `/b2b/inquiry/` (모든 글 비공개, 회사명은 첫 글자만 표시)
+- 글쓰기: `/b2b/inquiry/new/`
+- 관리자: `/admin/` — Vercel 환경 변수 `ADMIN_PASSWORD`에 넣은 비밀번호로 로그인해서 전체 열람, 상태 변경(접수·상담중·완료), 답변, 삭제
+- 글은 Vercel에 연결한 Neon 데이터베이스(`DATABASE_URL`)에 저장됩니다. 표는 처음 쓸 때 자동으로 만들어집니다.
+- 로컬 테스트: `DATABASE_URL=pglite:memory ADMIN_PASSWORD=아무거나 npm run dev` (메모리에만 저장)
+
 ## 배포 (Vercel)
 
 1. [vercel.com](https://vercel.com)에 GitHub 계정으로 로그인합니다.
@@ -62,7 +70,7 @@ GitHub 웹사이트에서 파일을 열고 연필 아이콘(Edit)을 눌러 고�
 ```bash
 npm install
 npm run dev      # http://localhost:3000
-npm run build    # out/ 폴더에 정적 사이트 생성
+npm run build
 ```
 
 기술: Next.js 16 (App Router, static export), React 19, Tailwind CSS 4, TypeScript

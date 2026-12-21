@@ -132,11 +132,20 @@ export default function B2BPage() {
           <div className="flex flex-col gap-3">
             <Eyebrow>Contact</Eyebrow>
             <h2 className="font-serif text-[28px] font-semibold md:text-[36px]">단체 유니폼 문의</h2>
-            <p className="text-body">업종, 예상 인원, 희망 납기를 남겨 주시면 담당자가 연락드립니다.</p>
+            <p className="text-body">업종, 예상 인원, 희망 납기를 남겨 주시면 담당자가 연락드립니다. 모든 글은 비공개로 접수됩니다.</p>
+            <p className="text-sm text-body">
+              이메일로도 받습니다:{" "}
+              <a href={inquiryHref} className="underline underline-offset-4">
+                {contact.email}
+              </a>
+            </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Button href={inquiryHref} variant="dark">
-              이메일로 문의하기
+            <Button href="/b2b/inquiry/new/" variant="dark">
+              문의 남기기
+            </Button>
+            <Button href="/b2b/inquiry/" variant="outline-dark">
+              문의 목록 · 답변 확인
             </Button>
           </div>
         </Container>
