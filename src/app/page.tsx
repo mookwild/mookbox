@@ -3,7 +3,7 @@ import CollectionCarousel from "@/components/CollectionCarousel";
 import HeroSlider from "@/components/HeroSlider";
 import ReserveCTA from "@/components/ReserveCTA";
 import { Button, Container, Eyebrow, Photo, SectionHeading, TextLink } from "@/components/ui";
-import { journal, labels, photos, process, rentalPromo, site, wedding } from "@/content/site";
+import { journal, labels, photos, process, rentalPromo, site, tailor, wedding } from "@/content/site";
 
 export default function Home() {
   return (
@@ -122,16 +122,49 @@ export default function Home() {
         </div>
       </section>
 
+      {/* 대표 재단사 */}
+      <section className="overflow-hidden bg-ink text-ivory">
+        <Container className="grid items-center gap-14 py-28 md:grid-cols-[0.85fr_1.15fr] md:gap-20">
+          <Photo src={tailor.photo} label={`대표 ${tailor.name}`} dark className="aspect-[4/5] w-full [&_img]:object-top" />
+          <div className="flex flex-col gap-8">
+            <Eyebrow dark>Master Tailor</Eyebrow>
+            <div className="flex flex-col gap-3">
+              <h2 className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
+                <span className="font-serif text-[44px] leading-none font-semibold tracking-[0.12em] md:text-[56px]">{tailor.name}</span>
+                <span className="font-display text-[32px] leading-none text-brass italic md:text-[40px]">{tailor.english}</span>
+              </h2>
+              <p className="flex flex-col text-body-dark sm:flex-row sm:gap-3">
+                <span>{tailor.role}</span>
+                <span aria-hidden="true" className="hidden text-line-dark sm:inline">|</span>
+                <span>{tailor.subRole}</span>
+              </p>
+            </div>
+            <p className="font-serif text-lg leading-[1.8] md:text-[22px] md:whitespace-pre-line">{tailor.quote}</p>
+            <div className="flex flex-col gap-3 border-t border-line-dark pt-6">
+              <p className="text-xs tracking-[0.28em] text-brass uppercase">Broadcast &amp; Film</p>
+              <p className="font-serif text-ivory/85">
+                {[tailor.currentWork.title, ...tailor.works.slice(0, 4).map((w) => w.title)].join(" · ")} 외 다수
+              </p>
+            </div>
+            <div>
+              <TextLink href="/about/" dark>
+                대표 프로필 보기
+              </TextLink>
+            </div>
+          </div>
+        </Container>
+      </section>
+
       {/* 맞춤 과정 */}
-      <section className="bg-ink text-ivory">
+      <section className="bg-ivory">
         <Container className="flex flex-col gap-16 py-28">
-          <SectionHeading eyebrow="Process" title="The Making" sub="한 벌이 완성되기까지" dark />
+          <SectionHeading eyebrow="Process" title="The Making" sub="한 벌이 완성되기까지" />
           <ol className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
             {process.map((p) => (
-              <li key={p.step} className="flex flex-col gap-4 border-t border-line-dark pt-8">
-                <p className="font-display text-6xl font-medium text-brass">{p.step}</p>
+              <li key={p.step} className="flex flex-col gap-4 border-t border-ink pt-8">
+                <p className="font-display text-6xl font-medium text-brass-deep">{p.step}</p>
                 <h3 className="font-serif text-2xl font-semibold">{p.title}</h3>
-                <p className="text-body-dark">{p.body}</p>
+                <p className="text-body">{p.body}</p>
               </li>
             ))}
           </ol>

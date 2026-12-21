@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import ReserveCTA from "@/components/ReserveCTA";
+import { TailorIntro, TailorWorks } from "@/components/TailorProfile";
 import { Container, Eyebrow, PageHero, Photo, SectionHeading } from "@/components/ui";
-import { photos, process, tailor } from "@/content/site";
+import { photos, process } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "브랜드",
@@ -40,28 +41,18 @@ export default function AboutPage() {
         <Photo src={photos.story} label="재단사의 손바느질" className="aspect-[4/5] md:aspect-auto md:min-h-[680px]" />
       </section>
 
-      <section className="bg-sand">
-        <Container className="grid items-center gap-12 py-28 md:grid-cols-[1fr_1.2fr] md:gap-20">
-          <Photo src={photos.tailorPortrait} label="대표 재단사 사진" className="aspect-[4/5] w-full" />
-          <div className="flex flex-col gap-6">
-            <Eyebrow>Master Tailor</Eyebrow>
-            <h2 className="font-serif text-[32px] font-semibold md:text-[42px]">대표 재단사 {tailor.name}</h2>
-            <p className="text-body md:text-[17px]">
-              {tailor.years}년 동안 옷을 지어 왔습니다. {tailor.intro}
-            </p>
-          </div>
-        </Container>
-      </section>
+      <TailorIntro />
+      <TailorWorks />
 
-      <section className="bg-ink text-ivory">
+      <section className="bg-sand">
         <Container className="flex flex-col gap-16 py-28">
-          <SectionHeading eyebrow="Process" title="The Making" sub="맞춤 과정" dark />
+          <SectionHeading eyebrow="Process" title="The Making" sub="맞춤 과정" />
           <ol className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
             {process.map((p) => (
-              <li key={p.step} className="flex flex-col gap-4 border-t border-line-dark pt-8">
-                <p className="font-display text-6xl font-medium text-brass">{p.step}</p>
+              <li key={p.step} className="flex flex-col gap-4 border-t border-ink pt-8">
+                <p className="font-display text-6xl font-medium text-brass-deep">{p.step}</p>
                 <h3 className="font-serif text-2xl font-semibold">{p.title}</h3>
-                <p className="text-body-dark">{p.body}</p>
+                <p className="text-body">{p.body}</p>
               </li>
             ))}
           </ol>

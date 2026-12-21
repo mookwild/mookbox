@@ -43,9 +43,34 @@ export const business = {
 };
 
 export const tailor = {
-  name: "[대표 재단사 이름]",
-  years: "[경력 연수]",
-  intro: "[대표 재단사 소개 한두 줄]",
+  name: "김시우",
+  english: "Kim Siwoo",
+  role: "대표 · 마스터 테일러",
+  subRole: "방송 & 연예인 의상 디렉터",
+  photo: "/images/tailor-kim-siwoo.jpg",
+  quote: "옷은 단순한 의상이 아닙니다.\n캐릭터의 서사이고, 배우의 감정이며,\n작품의 완성도를 높이는 또 하나의 언어입니다.",
+  bio: "상의원양복점의 대표이자 마스터 테일러입니다. 맞춤정장과 예복은 물론, 드라마와 영화 속 인물의 옷을 짓는 방송·연예인 의상 디렉터로 활동하고 있습니다. 패턴 설계부터 제작 총괄까지 직접 맡습니다.",
+  specialties: [
+    "맞춤정장 · 예복 제작",
+    "방송 · 영화 의상 디렉팅",
+    "연예인 스타일링",
+    "무대의상 · 특수의상 제작",
+    "패턴 설계 · 제작 총괄",
+    "의상 컨설팅",
+  ],
+  currentWork: { year: "2026", title: "나의 유죄 인간", role: "의상 제작 디렉팅" },
+  works: [
+    { title: "모범택시", note: "시리즈" },
+    { title: "낭만닥터 김사부", note: "시리즈" },
+    { title: "배가본드", note: "" },
+    { title: "소방서 옆 경찰서", note: "" },
+    { title: "착한마녀전", note: "" },
+    { title: "VIP", note: "" },
+    { title: "초면에 사랑합니다", note: "" },
+    { title: "시크릿 마더", note: "" },
+    { title: "여우각시별", note: "" },
+    { title: "나쁜 녀석들", note: "영화" },
+  ],
 };
 
 /**
@@ -57,8 +82,6 @@ export const photos = {
   /** 첫 화면에서 차례로 넘어가는 사진들 */
   hero: ["/images/hero-1.jpg", "/images/hero-2.jpg", "/images/hero-3.jpg"],
   story: "/images/hero-2.jpg",
-  /** 대표 재단사 인물 사진 (실제 사진이 생기면 넣어 주세요) */
-  tailorPortrait: "",
   workshop: "/images/event-1.jpg",
   blackLabel: "/images/bespoke.jpg",
   blueLabel: "/images/mto.jpg",
