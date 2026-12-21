@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-export type HeroSlide = { type: "image"; src: string } | { type: "video"; src: string; poster: string };
+export type HeroSlide = { type: "image"; src: string } | { type: "video"; src: string; poster?: string };
 
 /**
  * 첫 화면 배경. 사진과 영상을 차례로 보여 줍니다.

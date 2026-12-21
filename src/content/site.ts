@@ -87,8 +87,13 @@ export const photos = {
    */
   hero: [
     {
+      // 상의원 외관 낮→밤 타임랩스 (Higgsfield 제작)
       type: "video",
-      // Higgsfield에서 만든 영상. 파일을 public/videos/hero-store.mp4로 넣으면 "/videos/hero-store.mp4"로 바꿔 주세요.
+      src: "https://d8j0ntlcm91z4.cloudfront.net/user_3Dqwi6ZfIVWV3t6WBmdoYNrZB2F/hf_20261221_032643_f96673b1-c11a-4f9e-b5b7-1f28dfacd915.mp4",
+    },
+    {
+      // 매장 안 마네킹 쪽으로 다가가는 영상
+      type: "video",
       src: "https://d8j0ntlcm91z4.cloudfront.net/user_3Dqwi6ZfIVWV3t6WBmdoYNrZB2F/hf_20261221_015316_22d56ccc-e705-4234-96e0-315ad3a368ac.mp4",
       poster: "/images/hero-1.jpg",
     },
