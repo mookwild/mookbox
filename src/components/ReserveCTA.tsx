@@ -17,8 +17,8 @@ export default function ReserveCTA() {
           ) : (
             <Button href="/reservation/">상담 예약하기</Button>
           )}
-          {contact.kakaoChannelUrl && (
-            <Button href={contact.kakaoChannelUrl} variant="outline-light">
+          {contact.kakaoChatUrl && (
+            <Button href={contact.kakaoChatUrl} variant="outline-light">
               카카오톡 문의
             </Button>
           )}

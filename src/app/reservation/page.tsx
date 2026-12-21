@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function ReservationPage() {
   const ways = [
     { href: contact.naverReservationUrl, label: "네이버 예약", desc: "원하는 날짜와 시간을 바로 고를 수 있습니다." },
-    { href: contact.kakaoChannelUrl, label: "카카오톡 문의", desc: "궁금한 점을 편하게 물어보세요." },
+    { href: contact.kakaoChatUrl, label: "카카오톡 문의", desc: "궁금한 점을 1:1 채팅으로 편하게 물어보세요.", qr: contact.kakaoQr },
     { href: contact.phoneDial ? `tel:${contact.phoneDial}` : "", label: `전화 ${contact.phone}`, desc: "영업시간 중 바로 상담하실 수 있습니다." },
     { href: `mailto:${contact.email}`, label: "이메일", desc: contact.email },
   ];
@@ -31,6 +31,16 @@ export default function ReservationPage() {
               <div className="flex flex-col gap-2">
                 <h2 className="font-serif text-xl font-semibold">{w.label}</h2>
                 <p className="text-sm break-all text-body">{w.desc}</p>
+                {"qr" in w && w.qr && (
+                  <div className="mt-2 hidden items-center gap-3 md:flex">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={w.qr} alt="카카오톡 채널 시우 상의원 양복점 QR 코드" width={96} height={96} className="h-24 w-24 bg-white p-1" />
+                    <span className="text-xs leading-relaxed text-body">휴대폰 카메라로
+                      <br />
+                      스캔하세요
+                    </span>
+                  </div>
+                )}
               </div>
               {w.href ? (
                 <Button href={w.href} variant="dark">

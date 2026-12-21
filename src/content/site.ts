@@ -35,7 +35,11 @@ export const contact = {
   transit: "4호선 혜화역 2번 출구에서 도보 8분",
   naverReservationUrl:
     "https://map.naver.com/p/entry/place/1731425634?placePath=%2Fbooking%3Fentry%3Dpll%26from%3Dnx%26fromNxList%3Dtrue&placeSearchOption=entry%3Dpll%26fromNxList%3Dtrue&searchType=place",
-  kakaoChannelUrl: "",
+  kakaoChannelUrl: "https://pf.kakao.com/_kJlxmX",
+  // 카카오톡 1:1 채팅 바로 열기 (문의 버튼에 사용)
+  kakaoChatUrl: "https://pf.kakao.com/_kJlxmX/chat",
+  // 카카오톡 채널 QR (PC에서 휴대폰으로 스캔)
+  kakaoQr: "/images/kakao-qr.png",
   instagramUrl: "https://www.instagram.com/sang_uiwon_bespoke_official/",
   naverMapUrl: "https://map.naver.com/p/entry/place/1731425634",
 };
