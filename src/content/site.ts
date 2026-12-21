@@ -22,9 +22,9 @@ export const site = {
 };
 
 export const contact = {
-  phone: "[전화번호]",
+  phone: "010-7584-6979",
   /** 전화 걸기 링크용 숫자만 (예: "0212345678"). 비워 두면 전화 버튼이 숨겨집니다. */
-  phoneDial: "",
+  phoneDial: "01075846979",
   email: "contact@sanguiwon.com",
   address: "서울시 종로구 이화동 182-4",
   hours: ["화–금 11:00 – 19:00", "토–일 10:00 – 19:00"],
@@ -39,8 +39,8 @@ export const contact = {
 };
 
 export const business = {
-  owner: "[대표자명]",
-  registrationNumber: "[사업자등록번호]",
+  owner: "김시우",
+  registrationNumber: "790-38-01177",
   privacyOfficer: "[개인정보 보호책임자 이름]",
 };
 
@@ -158,9 +158,6 @@ export const prices = [
     { name: "Black Label 비스포크 정장", detail: "개인 패턴 · 가봉 포함", price: "[가격]원부터" },
     { name: "Blue Label MTO 정장", detail: "기본 패턴 조정", price: "[가격]원부터" },
   ] },
-  { category: "웨딩 맞춤", items: [
-    { name: "웨딩 예복 맞춤", detail: "신랑 예복 · 턱시도", price: "[가격]원부터" },
-  ] },
   { category: "웨딩 대여", items: [
     { name: "올인원 대여 패키지", detail: "촬영 2벌 + 본식 1벌 · 소품 무료 대여", price: "19만원 (VAT 별도)" },
     { name: "가족 예복 대여", detail: "1명 15만원 · 2명 20만원 · 3명 30만원 · 4명 40만원", price: "15만원부터" },
@@ -168,11 +165,11 @@ export const prices = [
     { name: "맞춤 셔츠 + 수제화", detail: "셔츠·구두는 대여하지 않습니다", price: "19만원" },
   ] },
   { category: "셔츠 · 코트", items: [
-    { name: "맞춤 셔츠", detail: "목둘레 · 소매 길이 맞춤", price: "[가격]원부터" },
-    { name: "맞춤 코트", detail: "체스터필드 · 오버코트 등", price: "[가격]원부터" },
+    { name: "맞춤 셔츠", detail: "목둘레 · 소매 길이 맞춤", price: "8만원부터" },
+    { name: "수제 맞춤 코트", detail: "체스터필드 · 오버코트 등", price: "1,200,000원부터" },
   ] },
   { category: "수선", items: [
-    { name: "정장 수선 · 리폼", detail: "기장 · 품 · 소매 조정", price: "[가격]원부터" },
+    { name: "정장 수선 · 리폼", detail: "기장 · 품 · 소매 조정", price: "10만원부터" },
   ] },
 ];
 
@@ -203,7 +200,7 @@ export const rentalPromo = {
   vat: "VAT 별도",
   photo: "/images/wedding.jpg",
   highlights: ["리뷰 만족도 ★★★★★", "매월 30팀 사전 예약"],
-  freeProps: ["보타이", "넥타이", "서스펜더", "커머번드"],
+  freeProps: ["보타이", "넥타이", "서스펜더", "커버밴드"],
   addOns: [
     { name: "베스트(조끼) 컬러별", price: "5만원", originalPrice: "" },
     { name: "맞춤 셔츠 + 수제화", price: "19만원", originalPrice: "25만원" },
@@ -215,8 +212,7 @@ export const rentalPromo = {
     { people: "가족 3명", price: "30만원" },
     { people: "가족 4명", price: "40만원" },
   ],
-  reviewBonus:
-    "네이버 영수증 리뷰 + 블로그 리뷰 + 웨딩 카페 리뷰를 모두 작성해 주시면 2부 의상 1벌 또는 촬영 의상 1벌(택 1)을 추가로 드립니다.",
+  reviewBonus: "네이버 영수증 리뷰 + 블로그 리뷰 + 웨딩 카페 리뷰를 모두 작성해 주시면 됩니다.",
   notices: [
     "셔츠와 구두는 위생상의 이유(2차 피부염 발생 사례)로 대여하지 않습니다.",
     "주말 방문 시 피팅비 5만원이 있으며, 계약하시면 피팅비는 차감됩니다.",
