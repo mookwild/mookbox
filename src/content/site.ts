@@ -1,0 +1,246 @@
+/**
+ * ─────────────────────────────────────────────────────────────
+ *  상의원 양복점 홈페이지 · 내용 파일
+ * ─────────────────────────────────────────────────────────────
+ *  가게 정보, 가격, 이벤트, FAQ처럼 자주 바뀌는 내용은 모두 이 파일에 있습니다.
+ *  [대괄호]로 된 부분은 아직 정해지지 않은 정보입니다. 실제 내용으로 바꿔 주세요.
+ *  링크 주소가 비어 있으면("") 그 버튼은 화면에 나오지 않습니다.
+ */
+
+export const site = {
+  name: "상의원 양복점",
+  hanja: "尙衣院",
+  english: "SANGEUIWON",
+  tagline: "한 사람을 위한 단 한 벌",
+  description:
+    "서울 종로의 맞춤 양복점 상의원. 비스포크(Black Label)와 MTO(Blue Label), 웨딩 예복과 맞춤 셔츠를 손으로 짓습니다.",
+  /** 실제 도메인으로 바꿔 주세요. 검색엔진용 주소(사이트맵)에 쓰입니다. */
+  url: "https://sanguiwon.com",
+  founded: "[창업 연도]",
+};
+
+export const contact = {
+  phone: "[전화번호]",
+  /** 전화 걸기 링크용 숫자만 (예: "0212345678"). 비워 두면 전화 버튼이 숨겨집니다. */
+  phoneDial: "",
+  email: "contact@sanguiwon.com",
+  address: "서울시 종로구 창경궁로 139-1 2층",
+  hours: ["[요일] [시작 시간] – [마감 시간]"],
+  closed: "[휴무일] 휴무",
+  parking: "[주차 안내]",
+  transit: "[가까운 지하철역·버스 정류장 안내]",
+  naverReservationUrl: "",
+  kakaoChannelUrl: "",
+  instagramUrl: "",
+  naverMapUrl: "",
+};
+
+export const business = {
+  owner: "[대표자명]",
+  registrationNumber: "[사업자등록번호]",
+  privacyOfficer: "[개인정보 보호책임자 이름]",
+};
+
+export const tailor = {
+  name: "[대표 재단사 이름]",
+  years: "[경력 연수]",
+  intro: "[대표 재단사 소개 한두 줄]",
+};
+
+/**
+ * 사진: public/images 폴더에 사진 파일을 넣고, 아래에 파일 이름을 적으면 됩니다.
+ * 예) hero: "/images/hero.jpg"
+ * 비워 두면 회색 사진 자리가 표시됩니다.
+ */
+export const photos: Record<string, string> = {
+  hero: "",
+  tailor: "",
+  workshop: "",
+  blackLabel: "",
+  blueLabel: "",
+  wedding: "",
+  fabrics: "",
+  store: "",
+};
+
+export const labels = {
+  black: {
+    slug: "black",
+    name: "Black Label",
+    kind: "비스포크",
+    summary: "한 사람만을 위한 패턴을 처음부터 그리는 완전 맞춤.",
+    intro:
+      "Black Label은 상의원의 비스포크 라인입니다. 기존 패턴을 고쳐 쓰지 않고, 고객 한 분의 치수와 체형, 자세를 바탕으로 패턴을 새로 그립니다. 여러 차례의 가봉을 거치며 몸에 맞춰 다듬기 때문에, 시간이 걸리는 만큼 가장 완성도 높은 한 벌이 됩니다.",
+    points: [
+      { title: "개인 패턴", body: "고객 한 분만을 위한 패턴을 새로 그려 보관합니다. 다음 주문부터는 그 패턴에서 시작합니다." },
+      { title: "여러 번의 가봉", body: "임시로 지은 옷을 입어 보며 품, 길이, 어깨선을 단계별로 다듬습니다." },
+      { title: "원단과 디테일 선택", body: "원단, 안감, 단추, 라펠 모양, 주머니 형태까지 하나하나 함께 정합니다." },
+    ],
+    duration: "[제작 기간]",
+    priceFrom: "[가격]",
+  },
+  blue: {
+    slug: "blue",
+    name: "Blue Label",
+    kind: "MTO (Made to Order)",
+    summary: "검증된 기본 패턴을 체형에 맞게 조정하는 합리적인 맞춤.",
+    intro:
+      "Blue Label은 상의원의 MTO 라인입니다. 상의원이 다듬어 온 기본 패턴을 바탕으로, 고객의 치수에 맞게 길이와 품을 조정해 짓습니다. 비스포크보다 제작 기간이 짧고 가격 부담이 적어, 첫 맞춤 정장이나 출근용 정장으로 좋습니다.",
+    points: [
+      { title: "검증된 기본 패턴", body: "상의원의 기본 패턴에서 시작해, 핏의 기본기가 안정적입니다." },
+      { title: "체형에 맞춘 조정", body: "어깨, 소매, 기장, 허리 등 주요 치수를 고객에 맞게 조정합니다." },
+      { title: "빠른 제작", body: "비스포크보다 짧은 기간에 받아 보실 수 있습니다." },
+    ],
+    duration: "[제작 기간]",
+    priceFrom: "[가격]",
+  },
+} as const;
+
+export const process = [
+  { step: "01", title: "상담", body: "입을 자리와 용도, 취향을 듣고 원단과 스타일을 함께 고릅니다." },
+  { step: "02", title: "채촌", body: "몸의 치수와 어깨 기울기, 자세까지 꼼꼼히 재어 기록합니다." },
+  { step: "03", title: "가봉", body: "임시로 지은 옷을 입어 보고, 품과 길이를 몸에 맞게 다듬습니다." },
+  { step: "04", title: "완성", body: "마지막 피팅으로 확인한 뒤, 오롯이 한 사람의 옷으로 전해 드립니다." },
+];
+
+export const prices = [
+  { category: "정장", items: [
+    { name: "Black Label 비스포크 정장", detail: "개인 패턴 · 가봉 포함", price: "[가격]원부터" },
+    { name: "Blue Label MTO 정장", detail: "기본 패턴 조정", price: "[가격]원부터" },
+  ] },
+  { category: "웨딩", items: [
+    { name: "웨딩 예복", detail: "신랑 예복 · 턱시도", price: "[가격]원부터" },
+    { name: "웨딩 패키지", detail: "[패키지 구성]", price: "[가격]원부터" },
+  ] },
+  { category: "셔츠 · 코트", items: [
+    { name: "맞춤 셔츠", detail: "목둘레 · 소매 길이 맞춤", price: "[가격]원부터" },
+    { name: "맞춤 코트", detail: "체스터필드 · 오버코트 등", price: "[가격]원부터" },
+  ] },
+  { category: "수선", items: [
+    { name: "정장 수선 · 리폼", detail: "기장 · 품 · 소매 조정", price: "[가격]원부터" },
+  ] },
+];
+
+export const priceNotes = [
+  "가격은 원단과 디자인, 디테일에 따라 달라집니다. 상담 때 정확한 금액을 안내해 드립니다.",
+  "[결제 방법 · 계약금 안내]",
+];
+
+export const wedding = {
+  title: "평생 한 번의 날을 위한 예복",
+  intro:
+    "신랑의 체형과 웨딩 콘셉트, 신부의 드레스와의 조화를 함께 고려해 예복을 짓습니다. 예식 당일뿐 아니라 이후에도 오래 입을 수 있는 한 벌을 제안합니다.",
+  includes: ["[패키지 포함 항목 1]", "[패키지 포함 항목 2]", "[패키지 포함 항목 3]"],
+  timeline: "예식일 기준 [몇 개월] 전에 상담을 시작하시길 권합니다.",
+};
+
+export const events = [
+  {
+    title: "시그니처 원단 프로모션",
+    period: "[기간]",
+    body: "[이벤트 내용]",
+    active: true,
+  },
+  {
+    title: "신규 고객 특별 할인",
+    period: "[기간]",
+    body: "[이벤트 내용]",
+    active: true,
+  },
+];
+
+export const collection = [
+  { title: "Collection 01", label: "Black Label", caption: "[원단 · 스타일 설명]", photo: "" },
+  { title: "Collection 02", label: "Blue Label", caption: "[원단 · 스타일 설명]", photo: "" },
+  { title: "Collection 03", label: "Wedding", caption: "[원단 · 스타일 설명]", photo: "" },
+  { title: "Collection 04", label: "Black Label", caption: "[원단 · 스타일 설명]", photo: "" },
+  { title: "Collection 05", label: "Shirts", caption: "[원단 · 스타일 설명]", photo: "" },
+  { title: "Collection 06", label: "Coat", caption: "[원단 · 스타일 설명]", photo: "" },
+];
+
+export const faq = [
+  {
+    q: "꼭 예약하고 방문해야 하나요?",
+    a: "상담과 채촌에 시간이 걸리기 때문에 예약 후 방문을 권합니다. [예약 없이 방문 가능 여부 안내]",
+  },
+  {
+    q: "제작 기간은 얼마나 걸리나요?",
+    a: "Black Label(비스포크)은 약 [기간], Blue Label(MTO)은 약 [기간]이 걸립니다. 결혼식처럼 날짜가 정해진 일정이 있다면 상담 때 꼭 말씀해 주세요.",
+  },
+  {
+    q: "비스포크와 MTO는 무엇이 다른가요?",
+    a: "비스포크는 고객 한 분을 위한 패턴을 새로 그리고 여러 번 가봉하며 완성합니다. MTO는 상의원의 기본 패턴을 체형에 맞게 조정해 짓기 때문에, 기간이 짧고 가격 부담이 적습니다.",
+  },
+  {
+    q: "가봉은 몇 번 하나요?",
+    a: "[가봉 횟수 안내]",
+  },
+  {
+    q: "완성 후 수선이 필요하면 어떻게 하나요?",
+    a: "[완성 후 수선 · 사후 관리 정책]",
+  },
+  {
+    q: "원단을 직접 가져가도 되나요?",
+    a: "[고객 원단 지참 가능 여부]",
+  },
+];
+
+export type JournalPost = {
+  slug: string;
+  title: string;
+  date: string;
+  excerpt: string;
+  body: { heading?: string; text: string }[];
+};
+
+export const journal: JournalPost[] = [
+  {
+    slug: "first-bespoke-suit",
+    title: "처음 맞춤 정장을 고를 때 알아 두면 좋은 것",
+    date: "2026-12-21",
+    excerpt: "원단, 색, 핏. 첫 맞춤 정장에서 무엇을 먼저 정하면 좋을지 정리했습니다.",
+    body: [
+      { text: "맞춤 정장은 고를 것이 많아서 처음에는 막막하게 느껴지기 쉽습니다. 하지만 순서만 잡으면 어렵지 않습니다. 언제, 어디서 가장 자주 입을지부터 정하면 나머지 선택이 자연스럽게 따라옵니다." },
+      { heading: "1. 용도부터 정하기", text: "매일 출근할 때 입을 옷인지, 중요한 자리에 입을 옷인지에 따라 원단의 두께와 색이 달라집니다. 자주 입는 옷이라면 구김이 덜하고 튼튼한 원단이, 특별한 자리라면 광택과 드레이프가 좋은 원단이 어울립니다." },
+      { heading: "2. 첫 벌은 네이비나 차콜", text: "처음 맞추는 정장이라면 네이비나 차콜 그레이처럼 무난한 색이 활용도가 가장 높습니다. 셔츠와 넥타이만 바꿔도 출근, 하객, 비즈니스 미팅까지 두루 입을 수 있습니다." },
+      { heading: "3. 원단은 손으로 만져 보기", text: "같은 울 원단이라도 짜임과 무게에 따라 느낌이 크게 다릅니다. 사진만 보고 고르기보다 매장에서 직접 만져 보고, 어깨에 걸쳐 거울로 확인해 보는 것이 좋습니다." },
+      { heading: "4. 핏은 '편안함'을 기준으로", text: "몸에 너무 붙는 핏은 처음에는 멋있어 보여도 오래 입기 불편합니다. 팔을 들고 앉았을 때도 편안한지, 상담 때 생활 습관을 함께 이야기하면 오래 손이 가는 한 벌이 됩니다." },
+    ],
+  },
+  {
+    slug: "wedding-suit-guide",
+    title: "신랑 예복, 언제부터 어떻게 준비할까",
+    date: "2026-12-21",
+    excerpt: "예복 준비 시기와 색 선택, 예식 후에도 입을 수 있는 예복 고르는 법.",
+    body: [
+      { text: "예복은 예식 당일 사진에 오래 남는 옷이자, 맞춤으로 지으면 이후에도 계속 입을 수 있는 옷입니다. 서두르지 않고 준비하려면 시기와 기준을 먼저 잡아 두는 것이 좋습니다." },
+      { heading: "준비는 여유 있게", text: "맞춤 예복은 상담, 채촌, 가봉, 완성까지 여러 번 방문해야 합니다. 예식 직전에 체중이나 체형이 바뀌는 경우도 많으니, 마지막 피팅을 예식 가까이에 잡을 수 있도록 일정을 넉넉히 두세요." },
+      { heading: "드레스와 장소에 맞춘 색", text: "실내 예식장에서는 블랙이나 미드나이트 네이비가 단정하고, 야외나 낮 예식에서는 그레이나 밝은 네이비가 자연스럽습니다. 신부의 드레스 색과 소재를 함께 보고 정하면 사진에서 두 사람이 잘 어울립니다." },
+      { heading: "예식 후에도 입을 수 있게", text: "턱시도 대신 디테일을 절제한 정장으로 예복을 지으면, 예식 후에도 하객 정장이나 중요한 자리의 정장으로 계속 입을 수 있습니다. 예복 하나를 오래 입고 싶다면 상담 때 미리 말씀해 주세요." },
+    ],
+  },
+  {
+    slug: "office-suit-basics",
+    title: "직장인을 위한 정장 기본 가이드",
+    date: "2026-12-21",
+    excerpt: "출근용 정장을 오래, 깔끔하게 입기 위한 고르는 법과 관리법.",
+    body: [
+      { text: "매일 입는 출근용 정장은 멋보다 기본기가 중요합니다. 어떤 정장을 몇 벌 갖추고, 어떻게 관리하느냐에 따라 같은 옷도 훨씬 오래 깔끔하게 입을 수 있습니다." },
+      { heading: "두 벌을 번갈아 입기", text: "같은 정장을 매일 입으면 원단이 쉴 틈이 없어 빨리 상합니다. 두 벌 이상을 번갈아 입으면 각 정장의 수명이 길어지고, 주름도 자연스럽게 펴집니다." },
+      { heading: "바지는 한 벌 더", text: "정장에서 가장 먼저 닳는 곳은 바지입니다. 맞춤으로 지을 때 같은 원단의 바지를 한 벌 더 만들어 두면 재킷을 훨씬 오래 입을 수 있습니다." },
+      { heading: "드라이클리닝은 가끔만", text: "잦은 드라이클리닝은 원단을 상하게 합니다. 평소에는 옷솔로 먼지를 털고 넓은 어깨 옷걸이에 걸어 두는 것만으로 충분합니다. 얼룩이 생겼거나 계절이 바뀔 때만 세탁을 맡기세요." },
+    ],
+  },
+];
+
+/** 상단 메뉴 */
+export const nav = [
+  { href: "/about/", label: "브랜드" },
+  { href: "/labels/black/", label: "Black Label" },
+  { href: "/labels/blue/", label: "Blue Label" },
+  { href: "/wedding/", label: "웨딩" },
+  { href: "/price/", label: "가격 안내" },
+  { href: "/collection/", label: "컬렉션" },
+  { href: "/journal/", label: "저널" },
+  { href: "/event/", label: "이벤트" },
+];

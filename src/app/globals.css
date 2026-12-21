@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #1b1f24;
+  --color-ink-deep: #14171b;
+  --color-ink-soft: #2a2f36;
+  --color-ivory: #f5f1ea;
+  --color-sand: #ece6db;
+  --color-stone: #e2dace;
+  --color-line: #cfc6b6;
+  --color-line-dark: #3a3f46;
+  --color-brass: #c9a66b;
+  --color-brass-deep: #7a5c2c;
+  --color-body: #4a4640;
+  --color-body-dark: #c9c2b6;
+
+  --font-serif: "Noto Serif KR", "Noto Serif CJK KR", "Nanum Myeongjo", serif;
+  --font-sans: "Noto Sans KR", "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ivory text-ink font-sans antialiased;
+    word-break: keep-all;
+    line-height: 1.75;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-serif;
+    line-height: 1.3;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brass);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
