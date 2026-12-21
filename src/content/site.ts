@@ -125,8 +125,8 @@ export const labels = {
       { title: "여러 번의 가봉", body: "임시로 지은 옷을 입어 보며 품, 길이, 어깨선을 단계별로 다듬습니다." },
       { title: "원단과 디테일 선택", body: "원단, 안감, 단추, 라펠 모양, 주머니 형태까지 하나하나 함께 정합니다." },
     ],
-    duration: "[제작 기간]",
-    priceFrom: "[가격]",
+    duration: "[3개월]",
+    priceFrom: "[1340000부터]",
   },
   blue: {
     slug: "blue",
@@ -140,8 +140,8 @@ export const labels = {
       { title: "체형에 맞춘 조정", body: "어깨, 소매, 기장, 허리 등 주요 치수를 고객에 맞게 조정합니다." },
       { title: "빠른 제작", body: "비스포크보다 짧은 기간에 받아 보실 수 있습니다." },
     ],
-    duration: "[제작 기간]",
-    priceFrom: "[가격]",
+    duration: "[1개월]",
+    priceFrom: "[990000부터]",
   },
 } as const;
 
