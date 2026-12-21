@@ -29,8 +29,10 @@ export const contact = {
   address: "서울시 종로구 이화동 182-4",
   hours: ["화–금 11:00 – 19:00", "토–일 10:00 – 19:00"],
   closed: "매주 월요일 정기휴무",
-  parking: "[주차 안내]",
-  transit: "[가까운 지하철역·버스 정류장 안내]",
+  parking:
+    "차량 이용 시 유료주차장 \"이화공영주차장\"(서울 종로구 율곡로19길 17-3)을 이용해 주세요.\n지상 2층으로 입차하시면 됩니다.\n주차장에서 매장까지 도보 5분 거리입니다.",
+  // 비워 두면 오시는 길에서 "교통" 줄이 숨겨집니다. 예: "4호선 혜화역 ○번 출구에서 도보 ○분"
+  transit: "",
   naverReservationUrl:
     "https://map.naver.com/p/entry/place/1731425634?placePath=%2Fbooking%3Fentry%3Dpll%26from%3Dnx%26fromNxList%3Dtrue&placeSearchOption=entry%3Dpll%26fromNxList%3Dtrue&searchType=place",
   kakaoChannelUrl: "",
@@ -260,6 +262,10 @@ export const faq = [
   {
     q: "피팅비가 있나요?",
     a: "주말 방문 시 피팅비 5만원이 있으며, 계약하시면 피팅비는 차감됩니다.",
+  },
+  {
+    q: "당일 계약 혜택이 있나요?",
+    a: "상의원은 예복 전문샵이 아니어서 당일 계약 혜택은 따로 없습니다.",
   },
   {
     q: "가봉은 몇 번 하나요?",

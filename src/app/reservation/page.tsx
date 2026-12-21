@@ -54,7 +54,7 @@ export default function ReservationPage() {
                 ["영업시간", [...contact.hours, contact.closed].join("\n")],
                 ["교통", contact.transit],
                 ["주차", contact.parking],
-              ].map(([k, v]) => (
+              ].filter(([, v]) => v).map(([k, v]) => (
                 <div key={k}>
                   <dt className="text-sm font-bold text-brass-deep">{k}</dt>
                   <dd className="whitespace-pre-line">{v}</dd>
