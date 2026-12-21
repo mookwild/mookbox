@@ -24,15 +24,16 @@ export const contact = {
   /** 전화 걸기 링크용 숫자만 (예: "0212345678"). 비워 두면 전화 버튼이 숨겨집니다. */
   phoneDial: "",
   email: "contact@sanguiwon.com",
-  address: "서울시 종로구 창경궁로 139-1 2층",
-  hours: ["[요일] [시작 시간] – [마감 시간]"],
-  closed: "[휴무일] 휴무",
+  address: "서울시 종로구 이화동 182-4",
+  hours: ["화–금 11:00 – 19:00", "토–일 10:00 – 19:00"],
+  closed: "매주 월요일 정기휴무",
   parking: "[주차 안내]",
   transit: "[가까운 지하철역·버스 정류장 안내]",
-  naverReservationUrl: "",
+  naverReservationUrl:
+    "https://map.naver.com/p/entry/place/1731425634?placePath=%2Fbooking%3Fentry%3Dpll%26from%3Dnx%26fromNxList%3Dtrue&placeSearchOption=entry%3Dpll%26fromNxList%3Dtrue&searchType=place",
   kakaoChannelUrl: "",
-  instagramUrl: "",
-  naverMapUrl: "",
+  instagramUrl: "https://www.instagram.com/sang_uiwon_bespoke_official/",
+  naverMapUrl: "https://map.naver.com/p/entry/place/1731425634",
 };
 
 export const business = {
@@ -112,9 +113,14 @@ export const prices = [
     { name: "Black Label 비스포크 정장", detail: "개인 패턴 · 가봉 포함", price: "[가격]원부터" },
     { name: "Blue Label MTO 정장", detail: "기본 패턴 조정", price: "[가격]원부터" },
   ] },
-  { category: "웨딩", items: [
-    { name: "웨딩 예복", detail: "신랑 예복 · 턱시도", price: "[가격]원부터" },
-    { name: "웨딩 패키지", detail: "[패키지 구성]", price: "[가격]원부터" },
+  { category: "웨딩 맞춤", items: [
+    { name: "웨딩 예복 맞춤", detail: "신랑 예복 · 턱시도", price: "[가격]원부터" },
+  ] },
+  { category: "웨딩 대여", items: [
+    { name: "올인원 대여 패키지", detail: "촬영 2벌 + 본식 1벌 · 소품 무료 대여", price: "19만원 (VAT 별도)" },
+    { name: "가족 예복 대여", detail: "1명 15만원 · 2명 20만원 · 3명 30만원 · 4명 40만원", price: "15만원부터" },
+    { name: "베스트(조끼)", detail: "컬러별", price: "5만원" },
+    { name: "맞춤 셔츠 + 수제화", detail: "셔츠·구두는 대여하지 않습니다", price: "19만원" },
   ] },
   { category: "셔츠 · 코트", items: [
     { name: "맞춤 셔츠", detail: "목둘레 · 소매 길이 맞춤", price: "[가격]원부터" },
@@ -138,22 +144,47 @@ export const wedding = {
   timeline: "예식일 기준 [몇 개월] 전에 상담을 시작하시길 권합니다.",
 };
 
-export const events = [
-  {
-    title: "시그니처 원단 프로모션",
-    period: "[기간]",
-    body: "[이벤트 내용]",
-    photo: "/images/event-1.jpg",
-    active: true,
-  },
-  {
-    title: "신규 고객 특별 할인",
-    period: "[기간]",
-    body: "[이벤트 내용]",
-    photo: "/images/event-2.jpg",
-    active: true,
-  },
-];
+/**
+ * 웨딩 대여 이벤트. 이벤트 페이지와 메인 배너에 함께 쓰입니다.
+ * 이벤트를 내리려면 active를 false로 바꾸세요.
+ */
+export const rentalPromo = {
+  active: true,
+  eyebrow: "Wedding Rental Event",
+  title: "올인원 웨딩 대여 패키지",
+  summary: "촬영 2벌 + 본식 1벌",
+  price: "19만원",
+  originalPrice: "49만원",
+  vat: "VAT 별도",
+  photo: "/images/wedding.jpg",
+  highlights: ["리뷰 만족도 ★★★★★", "매월 30팀 사전 예약"],
+  freeProps: ["보타이", "넥타이", "서스펜더", "커머번드"],
+  addOns: [
+    { name: "베스트(조끼) 컬러별", price: "5만원", originalPrice: "" },
+    { name: "맞춤 셔츠 + 수제화", price: "19만원", originalPrice: "25만원" },
+    { name: "촬영 액세서리 소품 박스", price: "무료 대여", originalPrice: "" },
+  ],
+  family: [
+    { people: "가족 1명", price: "15만원" },
+    { people: "가족 2명", price: "20만원" },
+    { people: "가족 3명", price: "30만원" },
+    { people: "가족 4명", price: "40만원" },
+  ],
+  reviewBonus:
+    "네이버 영수증 리뷰 + 블로그 리뷰 + 웨딩 카페 리뷰를 모두 작성해 주시면 2부 의상 1벌 또는 촬영 의상 1벌(택 1)을 추가로 드립니다.",
+  notices: [
+    "셔츠와 구두는 위생상의 이유(2차 피부염 발생 사례)로 대여하지 않습니다.",
+    "주말 방문 시 피팅비 5만원이 있으며, 계약하시면 피팅비는 차감됩니다.",
+  ],
+  reviews: [
+    { name: "하이크80", text: "예복 렌탈 가격이 너무 좋아요!" },
+    { name: "다술89", text: "가성비 예복 대여 가능한 곳!" },
+    { name: "Hong2740", text: "엄청 친절하시고 자세하게 설명해 주셨어요!" },
+    { name: "LGE", text: "한 집에서 올인원으로 해 주는 전문적인 곳이었습니다." },
+    { name: "Remembrance44", text: "대여 정장이라고 믿기 힘든 핏과 착용감!" },
+    { name: "udayoda", text: "상담해 주시는 분이 정말 친절하셨어요!" },
+  ],
+};
 
 export const collection = [
   { title: "Collection 01", label: "Black Label", caption: "[원단 · 스타일 설명]", photo: "/images/collection-1.jpg" },
@@ -176,6 +207,18 @@ export const faq = [
   {
     q: "비스포크와 MTO는 무엇이 다른가요?",
     a: "비스포크는 고객 한 분을 위한 패턴을 새로 그리고 여러 번 가봉하며 완성합니다. MTO는 상의원의 기본 패턴을 체형에 맞게 조정해 짓기 때문에, 기간이 짧고 가격 부담이 적습니다.",
+  },
+  {
+    q: "웨딩 예복 대여도 되나요?",
+    a: "네. 촬영 2벌과 본식 1벌을 묶은 올인원 대여 패키지와 가족 예복 대여가 있습니다. 자세한 구성과 가격은 이벤트 페이지에서 확인해 주세요.",
+  },
+  {
+    q: "셔츠와 구두도 대여되나요?",
+    a: "셔츠와 구두는 위생상의 이유(2차 피부염 발생 사례)로 대여하지 않습니다. 맞춤 셔츠와 수제화를 함께 준비하실 수 있습니다.",
+  },
+  {
+    q: "피팅비가 있나요?",
+    a: "주말 방문 시 피팅비 5만원이 있으며, 계약하시면 피팅비는 차감됩니다.",
   },
   {
     q: "가봉은 몇 번 하나요?",

@@ -3,11 +3,9 @@ import CollectionCarousel from "@/components/CollectionCarousel";
 import HeroSlider from "@/components/HeroSlider";
 import ReserveCTA from "@/components/ReserveCTA";
 import { Button, Container, Eyebrow, Photo, SectionHeading, TextLink } from "@/components/ui";
-import { events, journal, labels, photos, process, site, wedding } from "@/content/site";
+import { journal, labels, photos, process, rentalPromo, site, wedding } from "@/content/site";
 
 export default function Home() {
-  const activeEvents = events.filter((e) => e.active);
-
   return (
     <>
       {/* 첫 화면: 화면 가득 사진 */}
@@ -33,27 +31,36 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* 이벤트 */}
-      {activeEvents.length > 0 && (
+      {/* 이벤트 배너: 웨딩 대여 */}
+      {rentalPromo.active && (
         <section className="bg-ivory">
-          <Container className="grid gap-6 py-16 md:grid-cols-2 md:py-20">
-            {activeEvents.map((e) => (
-              <Link key={e.title} href="/event/" className="group relative isolate flex min-h-[220px] items-end overflow-hidden bg-ink text-ivory">
-                {e.photo && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={e.photo}
-                    alt=""
-                    className="absolute inset-0 -z-10 h-full w-full object-cover opacity-70 transition-transform duration-700 group-hover:scale-[1.04]"
-                  />
-                )}
-                <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/90 to-ink/10" />
-                <div className="flex flex-col gap-2 p-7">
-                  <p className="text-xs tracking-[0.28em] text-brass uppercase">Event · {e.period}</p>
-                  <p className="font-serif text-2xl font-semibold">{e.title}</p>
-                </div>
-              </Link>
-            ))}
+          <Container className="py-16 md:py-20">
+            <Link
+              href="/event/"
+              className="group grid overflow-hidden bg-ink text-ivory md:grid-cols-[1.1fr_1fr]"
+            >
+              <div className="relative min-h-[260px] overflow-hidden md:min-h-[360px]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={rentalPromo.photo}
+                  alt="웨딩 예복을 입은 신랑과 신부"
+                  className="absolute inset-0 h-full w-full object-cover object-[center_30%] transition-transform duration-700 group-hover:scale-[1.03]"
+                />
+              </div>
+              <div className="flex flex-col justify-center gap-5 p-8 md:p-12">
+                <p className="text-xs tracking-[0.28em] text-brass uppercase">{rentalPromo.eyebrow}</p>
+                <h2 className="font-serif text-3xl font-semibold md:text-4xl">{rentalPromo.title}</h2>
+                <p className="text-ivory/80">{rentalPromo.summary} · 촬영 소품 무료 대여</p>
+                <p className="flex flex-wrap items-end gap-x-4">
+                  <span className="text-xl text-ivory/50 line-through">{rentalPromo.originalPrice}</span>
+                  <span className="font-serif text-5xl leading-none font-bold text-brass md:text-6xl">{rentalPromo.price}</span>
+                  <span className="pb-1 text-sm text-ivory/60">{rentalPromo.vat}</span>
+                </p>
+                <p className="pt-2 text-sm font-bold tracking-wide text-brass">
+                  이벤트 자세히 보기 <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
+                </p>
+              </div>
+            </Link>
           </Container>
         </section>
       )}
@@ -146,8 +153,11 @@ export default function Home() {
             </h2>
             <p className="font-serif text-xl">{wedding.title}</p>
             <p className="text-body-dark md:text-[17px]">{wedding.intro}</p>
-            <div className="pt-2">
-              <Button href="/wedding/">웨딩 예복 보기</Button>
+            <div className="flex flex-wrap gap-3 pt-2">
+              <Button href="/wedding/">웨딩 예복 맞춤</Button>
+              <Button href="/event/" variant="outline-light">
+                웨딩 대여 패키지
+              </Button>
             </div>
           </div>
         </Container>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import ReserveCTA from "@/components/ReserveCTA";
 import { Button, Container, Eyebrow, PageHero, Photo, SectionHeading } from "@/components/ui";
-import { photos, process, wedding } from "@/content/site";
+import { photos, process, rentalPromo, wedding } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "웨딩",
@@ -41,6 +41,23 @@ export default function WeddingPage() {
           </div>
         </Container>
       </section>
+
+      {rentalPromo.active && (
+        <section className="bg-sand">
+          <Container className="flex flex-col items-start gap-6 py-16 md:flex-row md:items-center md:justify-between">
+            <div className="flex flex-col gap-2">
+              <p className="text-xs tracking-[0.28em] text-brass-deep uppercase">Rental</p>
+              <p className="font-serif text-2xl font-semibold md:text-3xl">예복 대여도 준비되어 있습니다</p>
+              <p className="text-body">
+                {rentalPromo.title} · {rentalPromo.summary} <strong className="text-ink">{rentalPromo.price}</strong> ({rentalPromo.vat})
+              </p>
+            </div>
+            <Button href="/event/" variant="dark">
+              대여 패키지 보기
+            </Button>
+          </Container>
+        </section>
+      )}
 
       <section className="bg-ink text-ivory">
         <Container className="flex flex-col gap-14 py-24">
