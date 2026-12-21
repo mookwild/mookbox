@@ -125,8 +125,8 @@ export const labels = {
       { title: "여러 번의 가봉", body: "임시로 지은 옷을 입어 보며 품, 길이, 어깨선을 단계별로 다듬습니다." },
       { title: "원단과 디테일 선택", body: "원단, 안감, 단추, 라펠 모양, 주머니 형태까지 하나하나 함께 정합니다." },
     ],
-    duration: "[3개월]",
-    priceFrom: "[1340000부터]",
+    duration: "3개월",
+    priceFrom: "1,340,000",
   },
   blue: {
     slug: "blue",
@@ -140,8 +140,8 @@ export const labels = {
       { title: "체형에 맞춘 조정", body: "어깨, 소매, 기장, 허리 등 주요 치수를 고객에 맞게 조정합니다." },
       { title: "빠른 제작", body: "비스포크보다 짧은 기간에 받아 보실 수 있습니다." },
     ],
-    duration: "[1개월]",
-    priceFrom: "[990000부터]",
+    duration: "1개월",
+    priceFrom: "990,000",
   },
 } as const;
 
@@ -154,8 +154,8 @@ export const process = [
 
 export const prices = [
   { category: "정장", items: [
-    { name: "Black Label 비스포크 정장", detail: "개인 패턴 · 가봉 포함", price: "[가격]원부터" },
-    { name: "Blue Label MTO 정장", detail: "기본 패턴 조정", price: "[가격]원부터" },
+    { name: "Black Label 비스포크 정장", detail: "개인 패턴 · 가봉 포함", price: "1,340,000원부터" },
+    { name: "Blue Label MTO 정장", detail: "기본 패턴 조정", price: "990,000원부터" },
   ] },
   { category: "웨딩 대여", items: [
     { name: "올인원 대여 패키지", detail: "촬영 2벌 + 본식 1벌 · 소품 무료 대여", price: "19만원 (VAT 별도)" },
@@ -242,7 +242,7 @@ export const faq = [
   },
   {
     q: "제작 기간은 얼마나 걸리나요?",
-    a: "Black Label(비스포크)은 약 [기간], Blue Label(MTO)은 약 [기간]이 걸립니다. 결혼식처럼 날짜가 정해진 일정이 있다면 상담 때 꼭 말씀해 주세요.",
+    a: "Black Label(비스포크)은 약 3개월, Blue Label(MTO)은 약 1개월이 걸립니다. 결혼식처럼 날짜가 정해진 일정이 있다면 상담 때 꼭 말씀해 주세요.",
   },
   {
     q: "비스포크와 MTO는 무엇이 다른가요?",
