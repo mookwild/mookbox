@@ -62,7 +62,7 @@ export const tailor = {
     "패턴 설계 · 제작 총괄",
     "의상 컨설팅",
   ],
-  currentWork: { year: "2026", title: "나의 유죄 인간", role: "의상 제작 디렉팅" },
+  currentWork: { year: "2026", title: "나의 유죄인간", role: "의상 제작 디렉팅" },
   works: [
     { title: "모범택시", note: "시리즈" },
     { title: "낭만닥터 김사부", note: "시리즈" },
