@@ -87,12 +87,11 @@ export const photos = {
    */
   hero: [
     {
-      // 상의원 외관 낮→밤 타임랩스 (Higgsfield 제작). zoom: 가게 쪽으로 천천히 확대
+      // 상의원 외관 낮→밤 타임랩스 (Higgsfield 제작, H.264로 변환). zoom: 가게 쪽으로 천천히 확대
       type: "video",
       zoom: true,
-      // 이 영상은 H.265(HEVC) 형식이라 재생하지 못하는 기기에서는 건너뜁니다. H.264로 바꾸면 이 줄을 지우세요.
-      codec: "hvc1.1.6.L120.90",
-      src: "https://d8j0ntlcm91z4.cloudfront.net/user_3Dqwi6ZfIVWV3t6WBmdoYNrZB2F/hf_20261221_032643_f96673b1-c11a-4f9e-b5b7-1f28dfacd915.mp4",
+      src: "/videos/hero-storefront.mp4",
+      poster: "/images/hero-storefront-poster.jpg",
     },
     {
       // 매장 안 마네킹 쪽으로 다가가는 영상

@@ -69,7 +69,9 @@
 }
 @media (max-width: 767px) {
   .hero-zoom {
-    transform-origin: 48% 45%;
+    /* 세로 화면에서 간판이 잘리지 않도록 가게 쪽으로 화면 중심을 옮김 */
+    object-position: 42% 50%;
+    transform-origin: 42% 45%;
     animation-name: hero-zoom-sm;
   }
 }
